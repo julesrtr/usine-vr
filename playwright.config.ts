@@ -18,6 +18,8 @@ export default defineConfig({
   reporter: [['list']],
   use: {
     baseURL: 'http://localhost:5173',
+    // L'accueil de première visite est déjà « vu » (sauf dans le test qui le vérifie).
+    storageState: 'e2e/etat-initial.json',
     viewport: { width: 1600, height: 900 },
     launchOptions: {
       args: argsWebGL,

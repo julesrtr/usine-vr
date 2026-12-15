@@ -1,6 +1,5 @@
 import { useMemo, useRef } from 'react'
 import { useThree, type ThreeEvent } from '@react-three/fiber'
-import { Billboard, Text } from '@react-three/drei'
 import type { Ray } from 'three'
 import { milieu, type Convoyeur, type Pose } from '../domaine/convoyeur'
 import { valeursParDefaut } from '../domaine/catalogue'
@@ -9,8 +8,7 @@ import { useInterface } from '../etat/interface'
 import { magasinPlan, reglagesAimantation } from '../etat/magasins'
 import { usePlan } from '../etat/plan'
 import { ModeleConvoyeur, type ModeAffichage } from './convoyeur/ModeleConvoyeur'
-
-export const POLICE = new URL('polices/inter-600.woff', document.baseURI).href
+import { ActionsSelection } from './ActionsSelection'
 
 /** Point où un rayon touche le sol (y = 0), ou null. */
 export function surLeSol(ray: Ray): { x: number; z: number } | null {
@@ -70,7 +68,7 @@ export function Editeur() {
         <ConvoyeurInteractif key={c.id} c={c} mode={modeDe(c)} />
       ))}
       {apercu && <ModeleConvoyeur c={apercu} mode="apercu" />}
-      {enCours && outil.type === 'selection' && <Etiquette c={enCours} />}
+      {enCours && outil.type === 'selection' && <ActionsSelection c={enCours} />}
       <SurfaceDePose />
     </>
   )
@@ -112,7 +110,13 @@ function SurfaceDePose() {
   }
 
   return (
-    <mesh rotation-x={-Math.PI / 2} position-y={0.001} onPointerMove={onMove} onClick={onClick}>
+    <mesh
+      name="surface-pose"
+      rotation-x={-Math.PI / 2}
+      position-y={0.001}
+      onPointerMove={onMove}
+      onClick={onClick}
+    >
       <planeGeometry args={[150, 150]} />
       <meshBasicMaterial colorWrite={false} depthWrite={false} />
     </mesh>
@@ -162,10 +166,15 @@ function ConvoyeurInteractif({ c, mode }: { c: Convoyeur; mode: ModeAffichage })
 
   return (
     <group
+      name={`convoyeur:${c.id}`}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={finir}
       onPointerCancel={finir}
+      onClick={(e) => {
+        // Le clic ne doit pas atteindre le sol en dessous (qui désélectionnerait).
+        if (useInterface.getState().outil.type === 'selection') e.stopPropagation()
+      }}
       onPointerOver={(e) => {
         e.stopPropagation()
         document.body.style.cursor = 'grab'
@@ -174,45 +183,5 @@ function ConvoyeurInteractif({ c, mode }: { c: Convoyeur; mode: ModeAffichage })
     >
       <ModeleConvoyeur c={c} mode={mode} />
     </group>
-  )
-}
-
-const nombre = (v: number, d = 2) =>
-  v.toLocaleString('fr-CA', { minimumFractionDigits: d, maximumFractionDigits: d })
-
-/** Étiquette flottante au-dessus du convoyeur sélectionné (lisible aussi dans le casque). */
-function Etiquette({ c }: { c: Convoyeur }) {
-  const m = milieu(c)
-  const detail =
-    c.forme === 'droit'
-      ? `${nombre(c.longueur)} m · ${nombre(c.vitesse)} m/s`
-      : `${Math.round((c.angle * 180) / Math.PI)}° · ${nombre(c.vitesse)} m/s`
-  return (
-    <Billboard position={[m.x, c.hauteur + 0.55, m.z]}>
-      <mesh position-z={-0.01}>
-        <planeGeometry args={[Math.max(1.4, c.nom.length * 0.075 + 0.3), 0.36]} />
-        <meshBasicMaterial color="#14202e" transparent opacity={0.82} />
-      </mesh>
-      <Text
-        font={POLICE}
-        fontSize={0.11}
-        color="#ffffff"
-        position-y={0.06}
-        anchorX="center"
-        anchorY="middle"
-      >
-        {c.nom}
-      </Text>
-      <Text
-        font={POLICE}
-        fontSize={0.08}
-        color="#9fd0ff"
-        position-y={-0.08}
-        anchorX="center"
-        anchorY="middle"
-      >
-        {detail}
-      </Text>
-    </Billboard>
   )
 }

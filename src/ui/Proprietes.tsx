@@ -176,8 +176,8 @@ function FicheConvoyeur({ c, convoyeurs }: { c: Convoyeur; convoyeurs: Convoyeur
         <p className="mesure">Trajet d’une boîte : {nombre(longueurTrajet(c))} m</p>
       </section>
 
-      <section>
-        <h3>Position</h3>
+      <details className="section-repliable">
+        <summary>Position précise et orientation</summary>
         <div className="grille-position">
           <label>
             X{' '}
@@ -224,7 +224,7 @@ function FicheConvoyeur({ c, convoyeurs }: { c: Convoyeur; convoyeurs: Convoyeur
             <IconePivoterD /> 15°
           </button>
         </div>
-      </section>
+      </details>
 
       <section>
         <h3>Raccords</h3>

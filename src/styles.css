@@ -974,6 +974,111 @@ textarea.lien {
   line-height: 1.6;
 }
 
+.actions-convoyeur {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 12px;
+  background: rgb(20 32 46 / 92%);
+  box-shadow: 0 8px 22px rgb(20 32 46 / 30%);
+  white-space: nowrap;
+  transform: translateY(-34px);
+  user-select: none;
+}
+
+.actions-convoyeur strong {
+  padding: 0 8px 0 6px;
+  color: #fff;
+  font-size: 12.5px;
+}
+
+.actions-convoyeur button {
+  height: 32px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.actions-convoyeur button:hover {
+  background: var(--accent);
+  color: var(--encre);
+}
+
+.actions-convoyeur button.danger:hover {
+  background: var(--rouge);
+  color: #fff;
+}
+
+.section-repliable {
+  padding: 12px 0;
+  border-top: 1px solid var(--trait);
+}
+
+.section-repliable summary {
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--encre-douce);
+  cursor: pointer;
+}
+
+.section-repliable[open] summary {
+  margin-bottom: 10px;
+}
+
+.bienvenue {
+  width: min(620px, 94vw);
+}
+
+.etapes-accueil {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 16px;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.etapes-accueil li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 2px 12px;
+  padding: 12px;
+  border: 1px solid var(--trait);
+  border-radius: 12px;
+  background: #fff;
+  counter-increment: etape;
+}
+
+.etapes-accueil li::before {
+  content: counter(etape);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.etapes-accueil strong {
+  font-size: 14px;
+}
+
+.etapes-accueil span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--encre-douce);
+}
+
 @media (width < 1400px) {
   .marque p {
     display: none;

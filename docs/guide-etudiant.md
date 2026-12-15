@@ -9,6 +9,8 @@ Adresse : **https://julesrtr.github.io/usine-vr/** — rien à installer.
    - « Mes plans » → « Nouveau plan », puis donnez-lui le nom de votre équipe
      (cliquez sur le nom en haut, par exemple « Équipe 7 — ligne A »).
    - Posez les convoyeurs depuis le catalogue, glissez-les : les extrémités s’emboîtent.
+   - Cliquez sur un convoyeur : les boutons **Tourner**, **Dupliquer**, **Supprimer**
+     apparaissent juste au-dessus (en vue 3D comme en vue Plan).
    - Réglez chaque convoyeur à droite. Le badge « À valider » signale une valeur par
      défaut à confirmer avec le professeur.
    - Réglez tous les conflits (en rouge) avant de continuer.
@@ -28,7 +30,10 @@ Adresse : **https://julesrtr.github.io/usine-vr/** — rien à installer.
 4. **Valider dans le casque, à l’échelle réelle**
    - Marchez le long de la ligne (joystick gauche), téléportez-vous (joystick droit).
    - Vérifiez les hauteurs de travail, les dégagements, les allées.
-   - Ajustez au besoin avec le menu de la manette gauche (vous visez avec la droite).
+   - Visez un convoyeur avec la manette droite et appuyez sur la gâchette : un panneau
+     **Tourner / Dupliquer / Supprimer** apparaît près de vous. Gâchette enfoncée en
+     bougeant la main : le convoyeur glisse.
+   - Menu de la main gauche : ajouter un convoyeur, lancer la simulation, annuler, aide.
    - Pour rapporter les changements sur l’ordinateur : « Partager » dans le casque, puis
      envoyez-vous le lien.
 

@@ -23,7 +23,10 @@ test('un plan fait sur ordinateur s’ouvre ailleurs par son lien de partage', a
   await page.screenshot({ path: 'captures/partage.png' })
 
   // Un autre appareil (navigateur vierge, sans aucun plan enregistré) ouvre le lien.
-  const autre = await browser.newContext({ viewport: { width: 1600, height: 900 } })
+  const autre = await browser.newContext({
+    viewport: { width: 1600, height: 900 },
+    storageState: 'e2e/etat-initial.json',
+  })
   const casque = await autre.newPage()
   const erreursCasque: string[] = []
   casque.on('pageerror', (e) => erreursCasque.push(e.message))
