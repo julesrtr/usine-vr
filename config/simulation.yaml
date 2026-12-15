@@ -2,6 +2,15 @@
 # Les temps par poste sont PROVISOIRES : une répartition plausible des 514,3 s du rapport,
 # à remplacer par les annexes de chronométrage et de Basic MOST.
 description: Vitesses et temps de tâche pour la simulation des flux
+plages:
+  intervalleArrivee:
+    min: 5
+    max: 120
+    defaut: 40
+    pas: 1
+    unite: s
+    source: Défaut = temps de construction d'une boîte (provisoire, 40 s) ; bornes d'interface à valider
+    statut: provisoire
 parametres:
   vitesseConvoyeurAssemblage:
     valeur: 0.2

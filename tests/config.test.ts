@@ -8,6 +8,7 @@ import {
   enMetresParSeconde,
   enSecondes,
   lireConfig,
+  plageSI,
 } from '../src/config'
 
 describe('lecture des fichiers de configuration', () => {
@@ -108,5 +109,35 @@ describe('cohérence avec le rapport Tri-Cycle', () => {
       enSecondes(s.p('tempsFermeturePlastification')) +
       enSecondes(s.p('tempsTransportFinalPalettisation'))
     expect(total).toBeCloseTo(enSecondes(config.production.p('tempsPassageBoite')))
+  })
+})
+
+describe('plages réglables', () => {
+  it('refuse une valeur par défaut hors des bornes', () => {
+    const yaml = `
+description: test
+plages:
+  longueur: { min: 1, max: 2, defaut: 3, pas: 0.1, unite: m, source: Test, statut: a_valider }
+`
+    expect(() => lireConfig('test.yaml', yaml)).toThrow(/entre min et max/)
+  })
+
+  it('convertit une plage en unités SI', () => {
+    const largeur = plageSI(config.convoyeurs.plage('largeur'))
+    expect(largeur.defaut).toBeCloseTo(0.6)
+    expect(largeur.pas).toBeCloseTo(0.05)
+    expect(plageSI(config.convoyeurs.plage('angleCourbe')).defaut).toBeCloseTo(Math.PI / 2)
+  })
+
+  it('la largeur par défaut laisse passer les boîtes A et B', () => {
+    const largeur = plageSI(config.convoyeurs.plage('largeur')).defaut
+    for (const lot of ['A', 'B']) {
+      expect(enMetres(config.produits.p(`boite${lot}Longueur`))).toBeLessThan(largeur)
+    }
+  })
+
+  it('le pas des rouleaux met au moins 3 rouleaux sous la plus petite boîte', () => {
+    const pas = enMetres(config.convoyeurs.p('pasRouleaux'))
+    expect(enMetres(config.produits.p('boiteALargeur')) / pas).toBeGreaterThanOrEqual(3)
   })
 })

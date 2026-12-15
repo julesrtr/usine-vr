@@ -1,0 +1,90 @@
+# Convoyeurs : plages réglables dans l'interface et dimensions de construction.
+# Une « plage » = min, max, défaut et pas d'un curseur. Toutes les valeurs ont une source.
+description: Paramètres des convoyeurs (droits et courbes, à rouleaux ou à bande)
+
+plages:
+  longueur:
+    min: 0.5
+    max: 15
+    defaut: 3
+    pas: 0.1
+    unite: m
+    source: Plage d'interface à valider avec le prof ; 15 m couvre une ligne du lot B (≈ 14 m, rapport 4.1.5)
+    statut: a_valider
+  largeur:
+    min: 30
+    max: 120
+    defaut: 60
+    pas: 5
+    unite: cm
+    source: Plage à valider ; 60 cm par défaut laisse passer la boîte du lot B (56,5 × 41 cm) dans les deux sens
+    statut: a_valider
+  hauteurTravail:
+    min: 50
+    max: 120
+    defaut: 95.96
+    pas: 0.5
+    unite: cm
+    source: Défaut tiré du rapport Tri-Cycle, section 4.1.5 (convoyeur du lot A) ; bornes à valider
+    statut: a_valider
+  vitesse:
+    min: 0.05
+    max: 0.5
+    defaut: 0.2
+    pas: 0.01
+    unite: m/s
+    source: Cahier des charges (0,1 à 0,3 m/s en assemblage, 0,3 à 0,5 m/s en transport) ; à valider
+    statut: a_valider
+  rayonCourbe:
+    min: 0.3
+    max: 3
+    defaut: 0.8
+    pas: 0.05
+    unite: m
+    source: Rayon intérieur, plage à valider avec le prof
+    statut: a_valider
+  angleCourbe:
+    min: 15
+    max: 180
+    defaut: 90
+    pas: 15
+    unite: deg
+    source: Cahier des charges (courbes à 90° et 180°) ; plage à valider
+    statut: a_valider
+
+parametres:
+  pasRouleaux:
+    valeur: 10
+    unite: cm
+    source: Au moins 3 rouleaux sous la plus petite face de boîte (30,5 cm / 3, rapport section 2.3.1)
+    statut: deduite
+  diametreRouleau:
+    valeur: 50
+    unite: mm
+    source: Valeur courante à valider avec le prof
+    statut: a_valider
+  espacementPiedsMax:
+    valeur: 2
+    unite: m
+    source: Valeur courante à valider avec le prof
+    statut: a_valider
+  hauteurRives:
+    valeur: 6
+    unite: cm
+    source: Valeur courante à valider avec le prof (rives de guidage au-dessus du plan de transport)
+    statut: a_valider
+  hauteurProfile:
+    valeur: 12
+    unite: cm
+    source: Profilé latéral du châssis, valeur courante à valider
+    statut: a_valider
+  epaisseurProfile:
+    valeur: 4
+    unite: cm
+    source: Profilé latéral du châssis, valeur courante à valider
+    statut: a_valider
+  ecartMinBoites:
+    valeur: 5
+    unite: cm
+    source: Écart minimal entre deux boîtes accumulées, valeur à valider
+    statut: a_valider
