@@ -45,6 +45,8 @@ type EtatInterface = {
   setRaccord: (raccord: Raccord | null) => void
   basculerAide: () => void
   basculerAideCasque: () => void
+  /** Ouvre ou ferme le panneau d'accueil du casque (idempotent : sûr même si l'appui arrive deux fois). */
+  majAideCasque: (visible: boolean) => void
   ouvrirFenetre: (fenetre: 'plans') => void
   ouvrirPartage: (lien: string) => void
   fermerFenetre: () => void
@@ -95,6 +97,7 @@ export const useInterface = create<EtatInterface>()((set, get) => ({
   setRaccord: (raccord) => set({ raccordEnCours: raccord }),
   basculerAide: () => set({ aideOuverte: !get().aideOuverte }),
   basculerAideCasque: () => set({ aideCasque: !get().aideCasque }),
+  majAideCasque: (aideCasque) => set({ aideCasque }),
   ouvrirFenetre: (fenetre) => set({ fenetre }),
   ouvrirPartage: (lien) => set({ fenetre: 'partage', lienPartage: lien }),
   fermerFenetre: () => set({ fenetre: null }),
@@ -105,3 +108,7 @@ export const useInterface = create<EtatInterface>()((set, get) => ({
   },
   majSimulation: (partiel) => set({ simulation: { ...get().simulation, ...partiel } }),
 }))
+
+// Accès pour les tests de bout en bout (développement seulement).
+if (import.meta.env.DEV && typeof window !== 'undefined')
+  (window as unknown as { __ui?: unknown }).__ui = useInterface

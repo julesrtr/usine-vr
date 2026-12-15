@@ -76,7 +76,7 @@ function Panneau() {
   const outil = useInterface((s) => s.outil)
   const sim = useInterface((s) => s.simulation)
   const majSimulation = useInterface((s) => s.majSimulation)
-  const basculerAideCasque = useInterface((s) => s.basculerAideCasque)
+  const majAideCasque = useInterface((s) => s.majAideCasque)
   const pas = BOUTON.l + BOUTON.ecart
   const col = (i: number) => -1.5 * pas + i * pas
   const ligne = (j: number) => 0.045 - j * (BOUTON.h + BOUTON.ecart)
@@ -119,7 +119,7 @@ function Panneau() {
         texte={outil.type === 'placement' ? 'Arrêter' : 'Aide'}
         x={col(3)}
         y={ligne(0)}
-        surClic={outil.type === 'placement' ? echapper : basculerAideCasque}
+        surClic={outil.type === 'placement' ? echapper : () => majAideCasque(true)}
       />
       <Bouton
         texte={sim.enMarche ? 'Pause' : 'Lancer'}
@@ -157,7 +157,8 @@ function Panneau() {
 /** Panneau d'accueil devant le joueur (suit le joueur ; « Compris » le ferme, « Aide » le rouvre). */
 export function AccueilCasque() {
   const visible = useInterface((s) => s.aideCasque)
-  const fermer = useInterface((s) => s.basculerAideCasque)
+  const majAideCasque = useInterface((s) => s.majAideCasque)
+  const fermer = () => majAideCasque(false)
   if (!visible) return null
   const lignes = [
     'Manette droite : visez un convoyeur, gâchette pour le choisir.',
@@ -201,7 +202,7 @@ export function AccueilCasque() {
       <group position={[0, -0.3, 0]}>
         <mesh
           name="action:Compris"
-          onClick={(e: ThreeEvent<MouseEvent>) => (e.stopPropagation(), fermer())}
+          onPointerDown={(e: ThreeEvent<PointerEvent>) => (e.stopPropagation(), fermer())}
         >
           <boxGeometry args={[0.34, 0.1, 0.02]} />
           <meshStandardMaterial color="#f2b705" />
