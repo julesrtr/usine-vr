@@ -1,22 +1,28 @@
 import { Canvas } from '@react-three/fiber'
-import { OrbitControls, Stats } from '@react-three/drei'
-import { IfInSessionMode, XR } from '@react-three/xr'
-import { SceneUsine } from './scene/SceneUsine'
+import { Stats } from '@react-three/drei'
+import { XR } from '@react-three/xr'
+import { PCFShadowMap } from 'three'
+import { Scene } from './scene/Scene'
 import { magasinXR } from './xr/magasinXR'
-import { BarreAccueil } from './ui/BarreAccueil'
-import { useVrDisponible } from './xr/useVrDisponible'
+import { MenuCasque } from './xr/MenuCasque'
+import { BarreHaut } from './ui/BarreHaut'
+import { BarreSimulation } from './ui/BarreSimulation'
+import { Catalogue } from './ui/Catalogue'
+import { Proprietes } from './ui/Proprietes'
+import { Aide, Message } from './ui/Superpositions'
+import { useRaccourcis } from './ui/useRaccourcis'
 
 /** Mode développeur : ajouter `?dev` à l'adresse (compteur d'images par seconde, etc.). */
 const MODE_DEV = new URLSearchParams(window.location.search).has('dev')
 
 export function App() {
-  const vrDisponible = useVrDisponible()
-
+  useRaccourcis()
   return (
-    <>
-      <BarreAccueil vrDisponible={vrDisponible} onEntrerVR={() => void magasinXR.enterVR()} />
+    <div className="application">
       <Canvas
-        camera={{ position: [0, 1.7, 6], fov: 60, near: 0.05, far: 400 }}
+        className="scene"
+        shadows={{ type: PCFShadowMap }}
+        dpr={[1, 2]}
         gl={{ antialias: true }}
         data-testid="scene"
         onCreated={({ get }) => {
@@ -25,14 +31,17 @@ export function App() {
         }}
       >
         <XR store={magasinXR}>
-          <SceneUsine />
-          {/* Contrôles souris seulement hors du casque */}
-          <IfInSessionMode deny={['immersive-vr', 'immersive-ar']}>
-            <OrbitControls target={[0, 1, -3]} maxPolarAngle={Math.PI / 2 - 0.02} />
-          </IfInSessionMode>
+          <Scene />
+          <MenuCasque />
         </XR>
       </Canvas>
+      <BarreHaut />
+      <Catalogue />
+      <Proprietes />
+      <BarreSimulation />
+      <Message />
+      <Aide />
       {MODE_DEV && <Stats />}
-    </>
+    </div>
   )
 }
