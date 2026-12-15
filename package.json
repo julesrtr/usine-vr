@@ -2,18 +2,18 @@
   "name": "usine-vr",
   "private": true,
   "version": "0.0.1",
-  "description": "Simulateur d'aménagement d'usine en réalité virtuelle (IND1901, Polytechnique Montréal)",
+  "description": "Concevez et simulez vos lignes de convoyage à l'échelle réelle, sur ordinateur et en réalité virtuelle",
   "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "manettes": "node scripts/copier-profils-manettes.mjs",
-    "predev": "npm run manettes",
-    "predev:casque": "npm run manettes",
-    "prebuild": "npm run manettes",
-    "pretest:e2e": "npm run manettes",
+    "ressources": "node scripts/copier-ressources.mjs",
+    "predev": "npm run ressources",
+    "predev:casque": "npm run ressources",
+    "prebuild": "npm run ressources",
+    "pretest:e2e": "npm run ressources",
     "dev": "vite",
     "dev:casque": "vite --host --mode casque",
     "build": "tsc -b && vite build",
@@ -40,6 +40,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@fontsource/inter": "5.3.2",
     "@iwer/devui": "1.1.2",
     "@playwright/test": "1.66.0",
     "@types/node": "22.20.8",

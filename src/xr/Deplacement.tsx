@@ -1,10 +1,10 @@
-import { useCallback, useRef, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, type ReactNode } from 'react'
 import { TeleportTarget, XROrigin, useXRControllerLocomotion } from '@react-three/xr'
 import type { Group, Vector3 } from 'three'
 import { config, enMetresParSeconde } from '../config'
 
-/** Point d'arrivée dans le bâtiment (m), devant le cube repère. Repris au jalon 1 (entrée). */
-const POINT_ARRIVEE: [number, number, number] = [0, 0, 4]
+/** Point d’arrivée dans le casque (m) : face au plan, à quelques pas de la ligne d’exemple. */
+const POINT_ARRIVEE: [number, number, number] = [0, 0, 7]
 
 type Props = {
   /** Surfaces où l'on peut se téléporter (le sol). */
@@ -22,6 +22,12 @@ export function Deplacement({ children }: Props) {
   const vitesse = enMetresParSeconde(config.simulation.p('vitesseMarcheOperateur'))
 
   useXRControllerLocomotion(origine, { speed: vitesse }, { type: 'snap' }, 'left')
+
+  useEffect(() => {
+    // Accès pour les tests de bout en bout (développement seulement).
+    if (import.meta.env.DEV)
+      (window as unknown as { __origineXR?: unknown }).__origineXR = origine.current
+  }, [])
 
   const teleporter = useCallback((point: Vector3) => {
     origine.current?.position.set(point.x, 0, point.z)

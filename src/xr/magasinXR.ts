@@ -2,7 +2,7 @@ import { createXRStore } from '@react-three/xr'
 
 /**
  * Modèles et descriptions des manettes servis par le site lui-même (copiés par
- * scripts/copier-profils-manettes.mjs) : marche sans internet. Décision 0007.
+ * scripts/copier-ressources.mjs) : marche sans internet. Décision 0007.
  */
 const PROFILS_MANETTES = new URL('profils-manettes/', document.baseURI).href
 

@@ -1,6 +1,7 @@
-// Copie dans public/ les modèles et descriptions des manettes utilisées, pour que
-// l'application marche sans internet (sinon @react-three/xr les télécharge depuis
-// cdn.jsdelivr.net). Voir docs/decisions/0007-manettes-hors-ligne.md.
+// Copie dans public/ les ressources normalement téléchargées depuis un CDN, pour que
+// l'application marche sans internet (voir docs/decisions/0007-manettes-hors-ligne.md) :
+// - modèles et descriptions des manettes (@react-three/xr) ;
+// - police du texte 3D (troika-three-text, sinon résolue depuis cdn.jsdelivr.net).
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -28,3 +29,15 @@ for (const id of PROFILS) {
 }
 writeFileSync(join(CIBLE, 'profilesList.json'), JSON.stringify(liste, null, 2))
 console.log(`Profils de manettes copiés dans ${CIBLE} : ${PROFILS.join(', ')}`)
+
+// Police Inter (licence SIL OFL), graisses normale et demi-grasse, jeu latin (accents inclus).
+const POLICES = 'public/polices'
+rmSync(POLICES, { recursive: true, force: true })
+mkdirSync(POLICES, { recursive: true })
+for (const graisse of ['400', '600']) {
+  cpSync(
+    `node_modules/@fontsource/inter/files/inter-latin-${graisse}-normal.woff`,
+    join(POLICES, `inter-${graisse}.woff`),
+  )
+}
+console.log(`Polices copiées dans ${POLICES}`)
