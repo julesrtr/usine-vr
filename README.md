@@ -10,7 +10,10 @@ virtuelle (Meta Quest), directement dans le navigateur : rien à installer.
 - Simulation des boîtes : débit, accumulation, goulot, accélération ×1, ×10, ×60.
 - Dans le casque : se promener dans l’atelier, viser et déplacer les convoyeurs, menu
   attaché à la main.
-- Plans enregistrés dans des fichiers, à rouvrir ou à remettre.
+- Un plan par équipe, enregistré automatiquement ; lien de partage pour passer de
+  l’ordinateur au casque ; fichiers à remettre.
+
+Comment travailler : voir le [guide de l’étudiant](docs/guide-etudiant.md).
 
 Essayer : <https://julesrtr.github.io/usine-vr/>
 

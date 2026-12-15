@@ -76,6 +76,10 @@ encore), Vitest 5, Playwright 1.66. Les `overrides` npm forcent une seule copie 
   résultats incohérents en rendu logiciel (tests) : écarté.
 - Règle de lint `react-hooks/immutability` désactivée pour `src/scene` et `src/xr` (on modifie
   directement les objets Three.js, c'est voulu).
+- Plans : bibliothèque dans `localStorage` (`usine-vr:plans`), un plan courant ; l'ancienne
+  clé `usine-vr:plan` est migrée. Lien de partage = `#plan=` + deflate/base64url.
+- e2e : le rendu logiciel est lent avec deux pages 3D ouvertes ; prévoir des délais
+  généreux (`toHaveValue(..., { timeout: 20_000 })`).
 - `offerSession: 'immersive-vr'` est voulu : `true` proposerait le passthrough (AR) sur Quest.
 
 ## Incohérences du rapport repérées (à clarifier avec l'équipe)
@@ -91,4 +95,8 @@ encore), Vitest 5, Playwright 1.66. Les `overrides` npm forcent une seule copie 
 - [x] Jalon 1 (partiel) — marche, téléportation, manettes hors ligne
 - [x] Jalon 2 — atelier de convoyeurs (décision 0008) : édition, magnétisme, courbes,
       simulation de flux, menu dans le casque, fichiers de plan
-- [ ] Suite à décider avec l'étudiant — voir `docs/plan-demo.md`
+- [x] Jalon 3 — plans par équipe (bibliothèque locale) et lien de partage ordinateur → casque
+      (décision 0009), guide de l'étudiant (`docs/guide-etudiant.md`)
+- [ ] Prochaines priorités proposées : version stable par session, paramètres du prof
+      (éditeur + import/export Excel), remise (fichier complet), guide du prof ;
+      plus tard : code d'équipe avec serveur (décision 0009, option 1)
