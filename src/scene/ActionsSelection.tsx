@@ -63,7 +63,8 @@ function BoutonCasque({
     <group position={[x, -0.03, 0]}>
       <mesh
         name={`action:${texte}`}
-        onClick={(e: ThreeEvent<MouseEvent>) => {
+        // Dès l'appui (un clic exige un relâchement rapide, voir MenuCasque).
+        onPointerDown={(e: ThreeEvent<PointerEvent>) => {
           e.stopPropagation()
           surClic()
         }}

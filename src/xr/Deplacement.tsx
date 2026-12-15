@@ -66,8 +66,11 @@ export function Deplacement({ children }: Props) {
 
   useEffect(() => {
     // Accès pour les tests de bout en bout (développement seulement).
-    if (import.meta.env.DEV)
-      (window as unknown as { __origineXR?: unknown }).__origineXR = origine.current
+    if (import.meta.env.DEV) {
+      const w = window as unknown as { __origineXR?: unknown; __rayonDroit?: () => unknown }
+      w.__origineXR = origine.current
+      w.__rayonDroit = () => rayon.current
+    }
   }, [])
 
   useFrame(() => {

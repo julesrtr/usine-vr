@@ -38,14 +38,17 @@ function Bouton({
       : survol
         ? '#3b5878'
         : '#22364d'
-  const clic = (e: ThreeEvent<MouseEvent>) => {
+  // Réagit dès l'appui sur la gâchette : un « clic » exige un relâchement rapide, et un
+  // appui un peu long ne déclenchait rien (décision 0010).
+  const clic = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation()
     surClic()
   }
   return (
     <group position={[x, y, 0]}>
       <mesh
-        onClick={clic}
+        name={`menu:${texte}`}
+        onPointerDown={clic}
         onPointerOver={(e) => (e.stopPropagation(), setSurvol(true))}
         onPointerOut={() => setSurvol(false)}
       >

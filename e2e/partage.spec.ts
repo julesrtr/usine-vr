@@ -21,6 +21,9 @@ test('un plan fait sur ordinateur s’ouvre ailleurs par son lien de partage', a
   const lien = await page.getByLabel('Lien de partage').inputValue()
   expect(lien).toContain('#plan=')
   await page.screenshot({ path: 'captures/partage.png' })
+  expect(erreurs).toEqual([])
+  // On ferme la première page : deux scènes 3D en rendu logiciel sont très lentes.
+  await page.close()
 
   // Un autre appareil (navigateur vierge, sans aucun plan enregistré) ouvre le lien.
   const autre = await browser.newContext({
@@ -42,7 +45,6 @@ test('un plan fait sur ordinateur s’ouvre ailleurs par son lien de partage', a
   await casque.screenshot({ path: 'captures/mes-plans.png' })
   await autre.close()
 
-  expect(erreurs).toEqual([])
   expect(erreursCasque).toEqual([])
 })
 
