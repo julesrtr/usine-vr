@@ -19,6 +19,10 @@ export function App() {
         camera={{ position: [0, 1.7, 6], fov: 60, near: 0.05, far: 400 }}
         gl={{ antialias: true }}
         data-testid="scene"
+        onCreated={({ get }) => {
+          // Accès à l'état 3D pour les tests de bout en bout (développement seulement).
+          if (import.meta.env.DEV) (window as unknown as { __etatR3F?: unknown }).__etatR3F = get
+        }}
       >
         <XR store={magasinXR}>
           <SceneUsine />

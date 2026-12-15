@@ -24,4 +24,6 @@ export async function installerEmulateurSiBesoin(): Promise<void> {
   casque.ipd = 0 // image unique, plus lisible sur un écran d'ordinateur
   casque.installRuntime({ forceInstall: true })
   casque.installDevUI(DevUI)
+  // Accès pour les tests de bout en bout (développement seulement).
+  ;(window as unknown as { __casqueEmule?: unknown }).__casqueEmule = casque
 }

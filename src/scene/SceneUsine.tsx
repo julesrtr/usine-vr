@@ -1,5 +1,6 @@
 import { Grid } from '@react-three/drei'
 import { config, enMetres } from '../config'
+import { Deplacement } from '../xr/Deplacement'
 
 /**
  * Jalon 0 : sol du bâtiment aux vraies dimensions et un repère de 1 m.
@@ -16,11 +17,13 @@ export function SceneUsine() {
       <hemisphereLight args={['#ffffff', '#8a8f96', 1.6]} />
       <directionalLight position={[30, 60, 20]} intensity={1.4} />
 
-      {/* Sol en béton (matériau définitif au jalon 1) */}
-      <mesh rotation-x={-Math.PI / 2} receiveShadow>
-        <planeGeometry args={[longueur, largeur]} />
-        <meshStandardMaterial color="#9ea3a8" roughness={0.85} />
-      </mesh>
+      {/* Sol en béton (matériau définitif au jalon 1) : on peut s'y téléporter */}
+      <Deplacement>
+        <mesh rotation-x={-Math.PI / 2} receiveShadow>
+          <planeGeometry args={[longueur, largeur]} />
+          <meshStandardMaterial color="#9ea3a8" roughness={0.85} />
+        </mesh>
+      </Deplacement>
 
       {/* Grille de 1 m, renforcée tous les 5 m */}
       <Grid

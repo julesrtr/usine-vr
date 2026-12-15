@@ -58,8 +58,11 @@ encore), Vitest 5, Playwright 1.66. Les `overrides` npm forcent une seule copie 
 
 - L'émulateur intégré de @react-three/xr ne s'installe pas dans Chrome avec IWER 2.9 :
   on utilise `src/xr/emulateur.ts` (décision 0006).
-- Les modèles de manettes se chargent depuis cdn.jsdelivr.net : à embarquer localement
-  pour la version hors ligne (prévu au jalon 1).
+- Les profils de manettes sont copiés dans `public/profils-manettes/` (généré, ignoré par
+  Git) par `npm run manettes`, lancé avant dev/build/e2e. Sans eux, le joystick ne répond
+  pas (décision 0007).
+- Casque de l'étudiant : **Meta Quest 3S** (même puce que le Quest 3, écran moins net).
+  L'étudiant est sur Mac : pas de Quest Link, on teste toujours dans le navigateur du casque.
 - `offerSession: 'immersive-vr'` est voulu : `true` proposerait le passthrough (AR) sur Quest.
 
 ## Incohérences du rapport repérées (à clarifier avec l'équipe)

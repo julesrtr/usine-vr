@@ -21,7 +21,9 @@ Durée : environ 5 minutes.
 6. [ ] Les lignes foncées de la grille sont espacées de 5 m, les fines de 1 m.
 7. [ ] Les deux manettes sont visibles et suivent les mains.
 8. [ ] L'image est fluide quand on tourne la tête (pas de saccades).
-9. [ ] Le bouton Meta permet de quitter la VR et de revenir à la page.
+9. [ ] Joystick gauche : on marche. Joystick droit à gauche/droite : on tourne par crans.
+10. [ ] Joystick droit vers l'avant : un arc apparaît ; en relâchant, on se téléporte au point visé.
+11. [ ] Le bouton Meta permet de quitter la VR et de revenir à la page.
 
 ## À me renvoyer
 

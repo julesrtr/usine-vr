@@ -6,3 +6,4 @@ captures/*.png
 !captures/.gitkeep
 *.local
 .DS_Store
+public/profils-manettes
