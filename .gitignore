@@ -1,0 +1,8 @@
+node_modules
+dist
+test-results
+playwright-report
+captures/*.png
+!captures/.gitkeep
+*.local
+.DS_Store
