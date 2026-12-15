@@ -1,8 +1,10 @@
 # CLAUDE.md — mémoire du projet Usine VR
 
-Simulateur d'aménagement d'usine en réalité virtuelle pour le cours IND1901
-(Polytechnique Montréal, prof. Abdelhak Oulmane). Scénario par défaut : centre
-de tri humanitaire **Tri-Cycle** (rapport final IND1901, équipe A3, avril 2026).
+**Usine VR** : concevoir et simuler des lignes de convoyage à l'échelle réelle, sur
+ordinateur et en réalité virtuelle (Meta Quest). Projet né du cours IND1901
+(Polytechnique Montréal, prof. Abdelhak Oulmane) ; **l'interface ne mentionne plus le
+cours** (demande de l'étudiant, décision 0008). Valeurs par défaut : scénario Tri-Cycle
+(rapport final IND1901, équipe A3, avril 2026), cité dans les sources des YAML.
 
 ## Règles de travail (demandées par l'étudiant)
 
@@ -34,13 +36,17 @@ Mode développeur dans l'application : ajouter `?dev` à l'adresse (compteur d'i
 ## Architecture
 
 ```
-config/          YAML éditables par le prof (valeur + unité + source + statut)
-src/config/      schéma Zod, lecture, conversions d'unités → SI (m, s, kg)
-src/scene/       rendu 3D (bâtiment, équipements paramétriques, éclairage)
-src/xr/          session WebXR, émulateur, interactions casque
-src/ui/          interface ordinateur (DOM)
+config/          YAML éditables (paramètres : valeur, unité, source, statut ; plages : min, max, défaut, pas)
+src/config/      schéma Zod, lecture, conversions d'unités → SI (m, s, kg, rad)
+src/domaine/     convoyeur (géométrie, ports), placement (magnétisme, raccords, conflits), catalogue
+src/simulation/  flux de boîtes (pur, testé)
+src/etat/        magasins Zustand : plan (annuler/rétablir, fichier), interface, actions partagées
+src/scene/       rendu 3D : modèles paramétriques, éditeur (glisser, poser), boîtes, éclairage
+src/xr/          session WebXR, émulateur, déplacements, menu attaché à la manette gauche
+src/ui/          interface ordinateur (barre, catalogue, propriétés, simulation, raccourcis)
 tests/           tests unitaires Vitest (logique pure)
 e2e/             tests Playwright (émulateur IWER) + captures
+outils/          scripts de capture et d'inspection pour Claude (Playwright + Chrome)
 docs/decisions/  une note courte par décision importante
 ```
 
@@ -59,10 +65,17 @@ encore), Vitest 5, Playwright 1.66. Les `overrides` npm forcent une seule copie 
 - L'émulateur intégré de @react-three/xr ne s'installe pas dans Chrome avec IWER 2.9 :
   on utilise `src/xr/emulateur.ts` (décision 0006).
 - Les profils de manettes sont copiés dans `public/profils-manettes/` (généré, ignoré par
-  Git) par `npm run manettes`, lancé avant dev/build/e2e. Sans eux, le joystick ne répond
+  Git) par `npm run ressources`, lancé avant dev/build/e2e. Sans eux, le joystick ne répond
   pas (décision 0007).
 - Casque de l'étudiant : **Meta Quest 3S** (même puce que le Quest 3, écran moins net).
   L'étudiant est sur Mac : pas de Quest Link, on teste toujours dans le navigateur du casque.
+- Texte 3D (troika) : police Inter locale (`public/polices`, copiée par `npm run ressources`).
+  Un caractère absent de la police (ex. ⟲, ⟷) déclenche un téléchargement depuis un CDN :
+  n'utiliser que du latin dans les textes 3D.
+- Ombres : PCF, recalculées seulement quand le plan change (`Eclairage`). VSM donne des
+  résultats incohérents en rendu logiciel (tests) : écarté.
+- Règle de lint `react-hooks/immutability` désactivée pour `src/scene` et `src/xr` (on modifie
+  directement les objets Three.js, c'est voulu).
 - `offerSession: 'immersive-vr'` est voulu : `true` proposerait le passthrough (AR) sur Quest.
 
 ## Incohérences du rapport repérées (à clarifier avec l'équipe)
@@ -75,5 +88,7 @@ encore), Vitest 5, Playwright 1.66. Les `overrides` npm forcent une seule copie 
 ## État d'avancement
 
 - [x] Jalon 0 — squelette, configuration sourcée, CI, émulation
-- [ ] Jalon 1 — bâtiment, zones, éclairage, déplacement
-- [ ] Jalons 2 à 9 — voir `docs/plan-demo.md`
+- [x] Jalon 1 (partiel) — marche, téléportation, manettes hors ligne
+- [x] Jalon 2 — atelier de convoyeurs (décision 0008) : édition, magnétisme, courbes,
+      simulation de flux, menu dans le casque, fichiers de plan
+- [ ] Suite à décider avec l'étudiant — voir `docs/plan-demo.md`

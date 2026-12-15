@@ -1,3 +1,9 @@
+# Plan
+
+> **Mise à jour du 15 décembre 2026 :** recentrage sur l'atelier de convoyeurs
+> (décision 0008). Les jalons ci-dessous restent la feuille de route de départ ; la suite
+> est à redécider avec l'étudiant.
+
 # Plan de la démo (validé le 14 décembre 2026)
 
 Une branche et une liste de vérifications dans le casque par jalon.

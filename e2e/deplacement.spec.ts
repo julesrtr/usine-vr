@@ -5,19 +5,12 @@ type CasqueEmule = {
   controllers: Record<'left' | 'right', { updateAxes(id: string, x: number, y: number): void }>
 }
 
-/** Position de la caméra dans le monde (tête de l'utilisateur), lue via three.js. */
+/** Position de l'origine du joueur (déplacée par le joystick et la téléportation). */
 async function positionTete(page: Page): Promise<{ x: number; z: number }> {
   return page.evaluate(() => {
-    const etat = (
-      window as unknown as {
-        __etatR3F: () => {
-          camera: { updateMatrixWorld(): void; matrixWorld: { elements: number[] } }
-        }
-      }
-    ).__etatR3F()
-    etat.camera.updateMatrixWorld()
-    const e = etat.camera.matrixWorld.elements
-    return { x: e[12] ?? Number.NaN, z: e[14] ?? Number.NaN }
+    const o = (window as unknown as { __origineXR: { position: { x: number; z: number } } })
+      .__origineXR
+    return { x: o.position.x, z: o.position.z }
   })
 }
 
@@ -25,7 +18,7 @@ test('le joystick gauche fait avancer dans la scène', async ({ page }) => {
   const erreurs: string[] = []
   page.on('pageerror', (e) => erreurs.push(e.message))
 
-  await page.goto('/')
+  await page.goto('/?exemple')
   const bouton = page.getByRole('button', { name: 'Entrer en réalité virtuelle' })
   await expect(bouton).toBeEnabled({ timeout: 15_000 })
   await bouton.click()
@@ -37,7 +30,7 @@ test('le joystick gauche fait avancer dans la scène', async ({ page }) => {
     const casque = (window as unknown as { __casqueEmule: CasqueEmule }).__casqueEmule
     casque.controllers.left.updateAxes('thumbstick', 0, -1)
   })
-  await page.waitForTimeout(1500)
+  await page.waitForTimeout(3000)
   await page.evaluate(() => {
     const casque = (window as unknown as { __casqueEmule: CasqueEmule }).__casqueEmule
     casque.controllers.left.updateAxes('thumbstick', 0, 0)

@@ -1,15 +1,18 @@
 # Usine VR
 
-Simulateur d'aménagement d'usine en réalité virtuelle pour le cours **IND1901 — Projet
-intégrateur 1 : conception ergonomique du travail** (Polytechnique Montréal).
+**Concevez vos lignes de convoyage à l’échelle réelle**, sur ordinateur et en réalité
+virtuelle (Meta Quest), directement dans le navigateur : rien à installer.
 
-Les étudiants mettent un casque Meta Quest, se promènent dans leur usine à l'échelle réelle,
-placent des convoyeurs, des postes et des palettiers, vérifient les normes et simulent les flux.
-Le même site sert à éditer le plan sur ordinateur.
+- Convoyeurs à rouleaux ou à bande, droits ou courbes, entièrement paramétrables
+  (longueur, largeur, hauteur de travail, vitesse, rayon, angle).
+- Placement guidé : les extrémités s’emboîtent toutes seules, la grille aligne le reste,
+  les chevauchements s’affichent en rouge.
+- Simulation des boîtes : débit, accumulation, goulot, accélération ×1, ×10, ×60.
+- Dans le casque : se promener dans l’atelier, viser et déplacer les convoyeurs, menu
+  attaché à la main.
+- Plans enregistrés dans des fichiers, à rouvrir ou à remettre.
 
-Scénario par défaut : le centre de tri humanitaire **Tri-Cycle** (rapport final IND1901).
-
-> Projet en cours : jalon 0 (squelette). Voir [le plan de la démo](docs/plan-demo.md).
+Essayer : <https://julesrtr.github.io/usine-vr/>
 
 ## Démarrer
 
@@ -35,7 +38,7 @@ Tous les chiffres (bâtiment, normes, postes, temps, vitesses) sont dans le doss
 alleePietonneMin:
   valeur: 2
   unite: m
-  source: Rapport final IND1901, section 7.2 (choix de l'équipe)
+  source: Rapport Tri-Cycle, section 7.2 (choix de l'équipe)
   statut: rapport # rapport | norme | deduite | a_valider | provisoire
 ```
 

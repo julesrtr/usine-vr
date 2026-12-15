@@ -10,7 +10,7 @@ direct pour une démo sans Wi-Fi.
 **Options.** 1) Garder le CDN (rien à faire, mais dépend d'internet). 2) Copier tout le paquet
 `@webxr-input-profiles/assets` (≈ 100 Mo). 3) Copier seulement les profils utiles (≈ 6 Mo).
 
-**Choix.** Option 3 : `scripts/copier-profils-manettes.mjs` copie `meta-quest-touch-plus`
+**Choix.** Option 3 : `scripts/copier-ressources.mjs` copie `meta-quest-touch-plus`
 (Quest 3 et 3S), `meta-quest-touch-pro`, `oculus-touch-v3`, `generic-trigger` (défaut) et
 `generic-hand` dans `public/profils-manettes/` avec une liste réduite. Lancé automatiquement
 avant `dev`, `build` et `test:e2e`. `baseAssetPath` du magasin XR pointe vers ce dossier.

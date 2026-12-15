@@ -12,3 +12,4 @@ Numérotation continue ; une décision remplacée reste ici avec la mention « R
 | [0005](0005-versions-figees.md)          | Versions figées, TypeScript 6.0                                | Acceptée |
 | [0006](0006-emulateur-iwer.md)           | Émulateur IWER installé par l'application                      | Acceptée |
 | [0007](0007-manettes-hors-ligne.md)      | Modèles de manettes servis par le site (hors ligne)            | Acceptée |
+| [0008](0008-atelier-convoyeurs.md)       | Recentrage sur un atelier de convoyeurs                        | Acceptée |
