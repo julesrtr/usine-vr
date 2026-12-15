@@ -1,0 +1,33 @@
+# Réglages de l'éditeur (magnétisme, rotation). Modifiables sans coder.
+description: Réglages d'interface de l'éditeur
+parametres:
+  pasGrille:
+    valeur: 10
+    unite: cm
+    source: Réglage d'interface par défaut (à ajuster selon les retours des étudiants)
+    statut: a_valider
+  pasRotationFine:
+    valeur: 15
+    unite: deg
+    source: Réglage d'interface par défaut
+    statut: a_valider
+  pasRotationRapide:
+    valeur: 90
+    unite: deg
+    source: Réglage d'interface par défaut (angle droit)
+    statut: a_valider
+  distanceAimantation:
+    valeur: 40
+    unite: cm
+    source: Réglage d'interface par défaut (distance à laquelle deux extrémités s'emboîtent)
+    statut: a_valider
+  angleAimantation:
+    valeur: 30
+    unite: deg
+    source: Réglage d'interface par défaut (écart d'orientation toléré pour emboîter)
+    statut: a_valider
+  accelerationMax:
+    valeur: 60
+    unite: unites
+    source: Cahier des charges du projet (avance accélérée ×1, ×10, ×60)
+    statut: a_valider

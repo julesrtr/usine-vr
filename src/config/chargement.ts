@@ -1,5 +1,5 @@
 import { parse } from 'yaml'
-import { FichierConfig, type Parametre } from './schema'
+import { FichierConfig, type Parametre, type Plage } from './schema'
 
 export class ErreurConfig extends Error {}
 
@@ -36,7 +36,16 @@ export class Config {
     return parametre
   }
 
+  /** Renvoie une plage réglable, ou lève une erreur claire si elle manque. */
+  plage(cle: string): Plage {
+    const plage = this.contenu.plages[cle]
+    if (!plage) {
+      throw new ErreurConfig(`${this.nomFichier} : plage « ${cle} » introuvable.`)
+    }
+    return plage
+  }
+
   get cles(): string[] {
-    return Object.keys(this.contenu.parametres)
+    return [...Object.keys(this.contenu.parametres), ...Object.keys(this.contenu.plages)]
   }
 }

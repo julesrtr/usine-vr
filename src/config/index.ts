@@ -6,6 +6,8 @@ import postesYaml from '../../config/postes.yaml?raw'
 import productionYaml from '../../config/production.yaml?raw'
 import simulationYaml from '../../config/simulation.yaml?raw'
 import anthropometrieYaml from '../../config/anthropometrie.yaml?raw'
+import convoyeursYaml from '../../config/convoyeurs.yaml?raw'
+import interfaceYaml from '../../config/interface.yaml?raw'
 
 /**
  * Configuration par défaut (scénario Tri-Cycle), lue depuis `config/*.yaml`
@@ -20,10 +22,12 @@ export const config = {
   production: lireConfig('production.yaml', productionYaml),
   simulation: lireConfig('simulation.yaml', simulationYaml),
   anthropometrie: lireConfig('anthropometrie.yaml', anthropometrieYaml),
+  convoyeurs: lireConfig('convoyeurs.yaml', convoyeursYaml),
+  interface: lireConfig('interface.yaml', interfaceYaml),
 } as const
 
 export type ConfigProjet = typeof config
 
 export { Config, ErreurConfig, lireConfig } from './chargement'
-export type { Parametre, Statut, Unite } from './schema'
+export type { Parametre, Plage, Statut, Unite } from './schema'
 export * from './unites'

@@ -32,6 +32,8 @@ export const Unite = z.enum([
   'boites/an',
   'dB',
   'po',
+  'deg',
+  'boites/h',
 ])
 export type Unite = z.infer<typeof Unite>
 
@@ -46,11 +48,35 @@ export const Parametre = z
   .strict()
 export type Parametre = z.infer<typeof Parametre>
 
-/** Un fichier de configuration : description + paramètres nommés (camelCase). */
+/**
+ * Plage réglable par l'utilisateur (curseur dans l'interface) : bornes, valeur par
+ * défaut et pas, avec une source comme toute autre valeur.
+ */
+export const Plage = z
+  .object({
+    min: z.number().finite(),
+    max: z.number().finite(),
+    defaut: z.number().finite(),
+    pas: z.number().positive(),
+    unite: Unite,
+    source: z.string().trim().min(3, 'Chaque plage doit citer sa source.'),
+    statut: Statut,
+    note: z.string().optional(),
+  })
+  .strict()
+  .refine((p) => p.min <= p.defaut && p.defaut <= p.max, {
+    message: 'La valeur par défaut doit être entre min et max.',
+  })
+export type Plage = z.infer<typeof Plage>
+
+const NomCle = z.string().regex(/^[a-z][a-zA-Z0-9]*$/)
+
+/** Un fichier de configuration : description + paramètres et plages nommés (camelCase). */
 export const FichierConfig = z
   .object({
     description: z.string().min(1),
-    parametres: z.record(z.string().regex(/^[a-z][a-zA-Z0-9]*$/), Parametre),
+    parametres: z.record(NomCle, Parametre).default({}),
+    plages: z.record(NomCle, Plage).default({}),
   })
   .strict()
 export type FichierConfig = z.infer<typeof FichierConfig>
