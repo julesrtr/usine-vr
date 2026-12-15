@@ -3,19 +3,10 @@ import { Text } from '@react-three/drei'
 import type { ThreeEvent } from '@react-three/fiber'
 import { IfInSessionMode, XRSpace, useXRInputSourceState } from '@react-three/xr'
 import { CATALOGUE } from '../domaine/catalogue'
-import {
-  PIVOT_RAPIDE,
-  basculerSimulation,
-  commencerPlacement,
-  dupliquerSelection,
-  echapper,
-  pivoter,
-  supprimerSelection,
-} from '../etat/actions'
+import { basculerSimulation, commencerPlacement, echapper } from '../etat/actions'
 import { useInterface } from '../etat/interface'
 import { magasinPlan } from '../etat/magasins'
-import { usePlan } from '../etat/plan'
-import { POLICE } from '../scene/Editeur'
+import { POLICE } from '../scene/police'
 
 /** Dimensions du menu (m) : à l'échelle de la main, lisible à 40 cm. */
 const BOUTON = { l: 0.072, h: 0.034, ecart: 0.006 }
@@ -70,6 +61,7 @@ function Bouton({
         textAlign="center"
         anchorX="center"
         anchorY="middle"
+        raycast={() => null}
       >
         {texte}
       </Text>
@@ -78,36 +70,35 @@ function Bouton({
 }
 
 function Panneau() {
-  const selection = usePlan(magasinPlan, (s) => s.convoyeurs.find((c) => c.id === s.selection))
   const outil = useInterface((s) => s.outil)
   const sim = useInterface((s) => s.simulation)
   const majSimulation = useInterface((s) => s.majSimulation)
+  const basculerAideCasque = useInterface((s) => s.basculerAideCasque)
   const pas = BOUTON.l + BOUTON.ecart
   const col = (i: number) => -1.5 * pas + i * pas
-  const ligne = (j: number) => 0.06 - j * (BOUTON.h + BOUTON.ecart)
+  const ligne = (j: number) => 0.045 - j * (BOUTON.h + BOUTON.ecart)
 
   const etat =
     outil.type === 'placement'
-      ? `Pose : ${outil.modele.titre}. Gâchette sur le sol pour poser.`
-      : selection
-        ? `Sélection : ${selection.nom}`
-        : 'Visez un convoyeur et appuyez sur la gâchette.'
+      ? `Visez le sol et appuyez sur la gâchette pour poser.`
+      : 'Ajouter un convoyeur :'
 
   return (
     <group>
-      <mesh position={[0, 0.005, -0.006]}>
-        <boxGeometry args={[4 * pas + 0.014, 0.175, 0.004]} />
+      <mesh position={[0, 0.0, -0.006]} raycast={() => null}>
+        <boxGeometry args={[4 * pas + 0.014, 0.16, 0.004]} />
         <meshStandardMaterial color="#0f1a26" transparent opacity={0.9} roughness={0.6} />
       </mesh>
       <Text
         font={POLICE}
         fontSize={0.0105}
         color="#9fd0ff"
-        position={[0, 0.0835, 0]}
+        position={[0, 0.07, 0]}
         maxWidth={4 * pas}
         textAlign="center"
         anchorX="center"
         anchorY="middle"
+        raycast={() => null}
       >
         {etat}
       </Text>
@@ -121,25 +112,16 @@ function Panneau() {
           surClic={() => commencerPlacement(m)}
         />
       ))}
-      <Bouton texte="Annuler la pose" x={col(3)} y={ligne(0)} surClic={echapper} />
       <Bouton
-        texte="Tourner à gauche"
-        x={col(0)}
-        y={ligne(1)}
-        surClic={() => pivoter(PIVOT_RAPIDE())}
+        texte={outil.type === 'placement' ? 'Arrêter' : 'Aide'}
+        x={col(3)}
+        y={ligne(0)}
+        surClic={outil.type === 'placement' ? echapper : basculerAideCasque}
       />
-      <Bouton
-        texte="Tourner à droite"
-        x={col(1)}
-        y={ligne(1)}
-        surClic={() => pivoter(-PIVOT_RAPIDE())}
-      />
-      <Bouton texte="Dupliquer" x={col(2)} y={ligne(1)} surClic={dupliquerSelection} />
-      <Bouton texte="Supprimer" x={col(3)} y={ligne(1)} danger surClic={supprimerSelection} />
       <Bouton
         texte={sim.enMarche ? 'Pause' : 'Lancer'}
         x={col(0)}
-        y={ligne(2)}
+        y={ligne(1)}
         actif={sim.enMarche}
         surClic={basculerSimulation}
       />
@@ -148,7 +130,7 @@ function Panneau() {
           key={a}
           texte={`×${a}`}
           x={col(1 + i)}
-          y={ligne(2)}
+          y={ligne(1)}
           actif={sim.acceleration === a}
           surClic={() => majSimulation({ acceleration: a })}
         />
@@ -156,15 +138,83 @@ function Panneau() {
       <Bouton
         texte="Annuler"
         x={col(0)}
-        y={ligne(3)}
+        y={ligne(2)}
         surClic={() => magasinPlan.getState().annuler()}
       />
       <Bouton
         texte="Rétablir"
         x={col(1)}
-        y={ligne(3)}
+        y={ligne(2)}
         surClic={() => magasinPlan.getState().retablir()}
       />
+    </group>
+  )
+}
+
+/** Panneau d'accueil devant le joueur (suit le joueur ; « Compris » le ferme, « Aide » le rouvre). */
+export function AccueilCasque() {
+  const visible = useInterface((s) => s.aideCasque)
+  const fermer = useInterface((s) => s.basculerAideCasque)
+  if (!visible) return null
+  const lignes = [
+    'Manette droite : visez un convoyeur, gâchette pour le choisir.',
+    'Gardez la gâchette enfoncée pour le déplacer : il s’emboîte tout seul.',
+    'Au-dessus du convoyeur : Tourner, Dupliquer, Supprimer.',
+    'Menu sur la main gauche : ajouter un convoyeur, lancer la simulation.',
+    'Joystick gauche : marcher. Joystick droit : tourner,',
+    'ou vers l’avant puis relâché : se téléporter (anneau vert).',
+  ]
+  return (
+    <group position={[0, 1.45, -1.5]}>
+      <mesh position-z={-0.01} raycast={() => null}>
+        <planeGeometry args={[1.25, 0.78]} />
+        <meshBasicMaterial color="#0f1a26" transparent opacity={0.92} />
+      </mesh>
+      <Text
+        font={POLICE}
+        fontSize={0.06}
+        color="#f2b705"
+        position-y={0.3}
+        anchorX="center"
+        anchorY="middle"
+        raycast={() => null}
+      >
+        Bienvenue dans l’atelier
+      </Text>
+      {lignes.map((l, i) => (
+        <Text
+          key={l}
+          font={POLICE}
+          fontSize={0.034}
+          color="#ffffff"
+          position={[-0.56, 0.19 - i * 0.065, 0]}
+          anchorX="left"
+          anchorY="middle"
+          raycast={() => null}
+        >
+          {l}
+        </Text>
+      ))}
+      <group position={[0, -0.3, 0]}>
+        <mesh
+          name="action:Compris"
+          onClick={(e: ThreeEvent<MouseEvent>) => (e.stopPropagation(), fermer())}
+        >
+          <boxGeometry args={[0.34, 0.1, 0.02]} />
+          <meshStandardMaterial color="#f2b705" />
+        </mesh>
+        <Text
+          font={POLICE}
+          fontSize={0.045}
+          color="#14202e"
+          position-z={0.012}
+          anchorX="center"
+          anchorY="middle"
+          raycast={() => null}
+        >
+          Compris
+        </Text>
+      </group>
     </group>
   )
 }
@@ -176,7 +226,11 @@ export function MenuCasque() {
     <IfInSessionMode allow="immersive-vr">
       {gauche && (
         <XRSpace space={gauche.inputSource.gripSpace ?? gauche.inputSource.targetRaySpace}>
-          <group position={[0.02, 0.1, -0.02]} rotation={[-Math.PI / 3.2, 0, 0]}>
+          <group
+            name="menu-casque"
+            position={[0.02, 0.14, -0.04]}
+            rotation={[-Math.PI / 3.2, 0, 0]}
+          >
             <Panneau />
           </group>
         </XRSpace>

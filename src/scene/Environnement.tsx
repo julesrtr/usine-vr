@@ -103,6 +103,7 @@ export function Sol() {
       {grille && (
         // Repères visuels de 1 m et 5 m (le magnétisme, lui, suit config/interface.yaml).
         <Grid
+          raycast={() => null}
           position={[0, 0.002, 0]}
           args={[longueur, largeur]}
           cellSize={1}

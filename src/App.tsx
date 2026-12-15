@@ -4,13 +4,13 @@ import { XR } from '@react-three/xr'
 import { PCFShadowMap } from 'three'
 import { Scene } from './scene/Scene'
 import { magasinXR } from './xr/magasinXR'
-import { MenuCasque } from './xr/MenuCasque'
 import { BarreHaut } from './ui/BarreHaut'
 import { BarreSimulation } from './ui/BarreSimulation'
 import { Catalogue } from './ui/Catalogue'
 import { Proprietes } from './ui/Proprietes'
 import { Aide, Message } from './ui/Superpositions'
 import { Fenetres } from './ui/Fenetres'
+import { Bienvenue } from './ui/Bienvenue'
 import { useLienDePartage } from './ui/useLienDePartage'
 import { useRaccourcis } from './ui/useRaccourcis'
 
@@ -35,7 +35,6 @@ export function App() {
       >
         <XR store={magasinXR}>
           <Scene />
-          <MenuCasque />
         </XR>
       </Canvas>
       <BarreHaut />
@@ -45,6 +44,7 @@ export function App() {
       <Message />
       <Aide />
       <Fenetres />
+      <Bienvenue />
       {MODE_DEV && <Stats />}
     </div>
   )

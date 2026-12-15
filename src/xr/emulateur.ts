@@ -23,7 +23,8 @@ export async function installerEmulateurSiBesoin(): Promise<void> {
   const casque = new XRDevice(metaQuest3)
   casque.ipd = 0 // image unique, plus lisible sur un écran d'ordinateur
   casque.installRuntime({ forceInstall: true })
-  casque.installDevUI(DevUI)
+  // ?sans-devui : les tests pilotent eux-mêmes les manettes (la DevUI réimposerait sa pose).
+  if (!new URLSearchParams(window.location.search).has('sans-devui')) casque.installDevUI(DevUI)
   // Accès pour les tests de bout en bout (développement seulement).
   ;(window as unknown as { __casqueEmule?: unknown }).__casqueEmule = casque
 }
