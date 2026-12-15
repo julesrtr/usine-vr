@@ -1,0 +1,29 @@
+# Bâtiment du scénario Tri-Cycle.
+# Format de chaque paramètre : valeur, unite, source, statut (rapport | norme | deduite | a_valider | provisoire).
+description: Dimensions du bâtiment (scénario par défaut Tri-Cycle)
+parametres:
+  longueur:
+    valeur: 150
+    unite: m
+    source: Rapport final IND1901, section 2.1
+    statut: rapport
+  largeur:
+    valeur: 150
+    unite: m
+    source: Rapport final IND1901, section 2.1
+    statut: rapport
+  hauteur:
+    valeur: 6
+    unite: m
+    source: Rapport final IND1901, section 2.1
+    statut: rapport
+  nombreZones:
+    valeur: 4
+    unite: unites
+    source: Rapport final IND1901, section 3.1 (4 zones de gauche à droite)
+    statut: rapport
+  espacementPlansEvacuation:
+    valeur: 15
+    unite: m
+    source: Rapport final IND1901, section 3.2.2
+    statut: rapport

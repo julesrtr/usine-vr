@@ -1,0 +1,72 @@
+# Paramètres de simulation.
+# Les temps par poste sont PROVISOIRES : une répartition plausible des 514,3 s du rapport,
+# à remplacer par les annexes de chronométrage et de Basic MOST.
+description: Vitesses et temps de tâche pour la simulation des flux
+parametres:
+  vitesseConvoyeurAssemblage:
+    valeur: 0.2
+    unite: m/s
+    source: Valeur par défaut à valider avec le prof (plage envisagée 0,1 à 0,3 m/s)
+    statut: a_valider
+  vitesseConvoyeurTransport:
+    valeur: 0.4
+    unite: m/s
+    source: Valeur par défaut à valider avec le prof (plage envisagée 0,3 à 0,5 m/s)
+    statut: a_valider
+  vitesseMarcheOperateur:
+    valeur: 1.2
+    unite: m/s
+    source: Valeur par défaut à valider avec le prof
+    statut: a_valider
+  vitesseChariotElevateur:
+    valeur: 2
+    unite: m/s
+    source: Valeur par défaut à valider avec le prof (règles de circulation de l'usine)
+    statut: a_valider
+  vitesseChariotZonePietonne:
+    valeur: 1
+    unite: m/s
+    source: Valeur par défaut à valider avec le prof (vitesse réduite en zone piétonne)
+    statut: a_valider
+
+  # Répartition provisoire des 514,3 s (somme vérifiée par les tests).
+  tempsInspectionTri:
+    valeur: 60
+    unite: s
+    source: Répartition provisoire de 514,3 s (rapport, section 5.4.1), en attente de l'annexe de chronométrage
+    statut: provisoire
+  tempsDesassemblageIntrants:
+    valeur: 45
+    unite: s
+    source: Répartition provisoire de 514,3 s, en attente de l'annexe de chronométrage
+    statut: provisoire
+  tempsPliage:
+    valeur: 90
+    unite: s
+    source: Répartition provisoire de 514,3 s, en attente de l'annexe de chronométrage
+    statut: provisoire
+  tempsStockageEtTransport:
+    valeur: 120
+    unite: s
+    source: Répartition provisoire de 514,3 s (le rapport dit que stockage et transport pèsent lourd)
+    statut: provisoire
+  tempsConstructionBoite:
+    valeur: 40
+    unite: s
+    source: Répartition provisoire de 514,3 s, en attente de l'annexe de chronométrage
+    statut: provisoire
+  tempsAjoutArticle:
+    valeur: 12
+    unite: s
+    source: Répartition provisoire de 514,3 s (par poste d'ajout ; 5 postes pour le lot A)
+    statut: provisoire
+  tempsFermeturePlastification:
+    valeur: 45
+    unite: s
+    source: Répartition provisoire de 514,3 s, en attente de l'annexe de chronométrage
+    statut: provisoire
+  tempsTransportFinalPalettisation:
+    valeur: 54.3
+    unite: s
+    source: Répartition provisoire de 514,3 s (reste du total)
+    statut: provisoire

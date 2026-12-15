@@ -1,0 +1,68 @@
+# Règles de santé et sécurité vérifiées automatiquement.
+description: Normes et choix de conception en santé et sécurité
+parametres:
+  alleePietonneMin:
+    valeur: 2
+    unite: m
+    source: Rapport final IND1901, section 7.2 (choix de l'équipe)
+    statut: rapport
+  alleePietonneMinCnesst:
+    valeur: 900
+    unite: mm
+    source: CNESST, cité au rapport final IND1901, section 3.2.1
+    statut: norme
+  margeEnginsParCote:
+    valeur: 1000
+    unite: mm
+    source: CNESST, cité au rapport final IND1901, section 3.2.1 (au moins 1 000 mm de chaque côté)
+    statut: norme
+  alleeChariotMin:
+    valeur: 4
+    unite: m
+    source: Rapport final IND1901, section 7.2 (choix de l'équipe)
+    statut: rapport
+  zoneEvolutionOperateur:
+    valeur: 0.8
+    unite: m
+    source: Rapport final IND1901, section 7.4
+    statut: rapport
+  deplacementMaxOperateur:
+    valeur: 2
+    unite: m
+    source: Rapport final IND1901, section 7.4
+    statut: rapport
+  degagementPosteMachine:
+    valeur: 600
+    unite: mm
+    source: INRS ED 79 (2013), cité au rapport final IND1901, section 7.4
+    statut: norme
+  degagementPiedsHauteur:
+    valeur: 130
+    unite: mm
+    source: Rapport final IND1901, section 7.4
+    statut: rapport
+  degagementPiedsProfondeur:
+    valeur: 210
+    unite: mm
+    source: Rapport final IND1901, section 7.4
+    statut: rapport
+  debordementPaletteMin:
+    valeur: 50
+    unite: mm
+    source: Via Prévention (2023), cité au rapport final IND1901, section 7.5
+    statut: norme
+  debordementPaletteMax:
+    valeur: 100
+    unite: mm
+    source: Via Prévention (2023), cité au rapport final IND1901, section 7.5
+    statut: norme
+  bruitMin:
+    valeur: 80
+    unite: dB
+    source: Rapport final IND1901, section 7.6 (niveau sonore estimé, softdB 2026)
+    statut: rapport
+  bruitMax:
+    valeur: 100
+    unite: dB
+    source: Rapport final IND1901, section 7.6 (niveau sonore estimé, softdB 2026)
+    statut: rapport

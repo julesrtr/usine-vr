@@ -1,0 +1,64 @@
+# Horaires, main-d'œuvre et valeurs de production du rapport (servent de référence à comparer).
+description: Production et main-d'œuvre
+parametres:
+  employes:
+    valeur: 389
+    unite: personnes
+    source: Rapport final IND1901, section 2.2
+    statut: rapport
+  heuresPresenceNettesParJour:
+    valeur: 8
+    unite: h
+    source: Rapport final IND1901, section 2.2 (8 h à 17 h moins 2 × 15 min et 30 min ; 40 h par semaine)
+    statut: rapport
+  heuresTravailParJour:
+    valeur: 7
+    unite: h
+    source: Rapport final IND1901, section 5.4.1 (journée de 7 h utilisée pour le calcul de production)
+    statut: rapport
+    note: >-
+      L'horaire de la section 2.2 donne 8 h nettes. L'écart de 1 h correspond peut-être aux pauses
+      de récupération de 5 à 10 min par heure (section 4.2). À confirmer avec l'équipe.
+  pauseCourte:
+    valeur: 15
+    unite: min
+    source: Rapport final IND1901, section 2.2 (2 pauses par jour)
+    statut: rapport
+  diner:
+    valeur: 30
+    unite: min
+    source: Rapport final IND1901, section 2.2
+    statut: rapport
+  joursOuvrables:
+    valeur: 252
+    unite: jours
+    source: Rapport final IND1901, section 2.2 (année 2026)
+    statut: rapport
+  tempsPassageBoite:
+    valeur: 514.3
+    unite: s
+    source: Rapport final IND1901, section 5.4.1 (chronométrage)
+    statut: rapport
+  convoyeursEnParallele:
+    valeur: 28
+    unite: unites
+    source: Rapport final IND1901, section 5.4.1
+    statut: rapport
+  boitesParJourReference:
+    valeur: 1372
+    unite: boites/jour
+    source: Rapport final IND1901, section 5.4.1
+    statut: rapport
+    note: >-
+      Calcul du rapport : 28 × 7 h / 514,3 s. Il suppose une seule boîte à la fois par ligne.
+      Affiché comme référence à comparer au débit simulé (limité par le goulot).
+  basicMostTotal:
+    valeur: 3320
+    unite: TMU
+    source: Rapport final IND1901, section 5.4.2
+    statut: rapport
+  basicMostEquilibrageMin:
+    valeur: 3235
+    unite: TMU
+    source: Rapport final IND1901, section 5.4.2
+    statut: rapport
