@@ -21,6 +21,8 @@ type EtatInterface = {
   /** Raccord trouvé pendant le geste en cours (affiché en vert). */
   raccordEnCours: Raccord | null
   aideOuverte: boolean
+  /** Panneau d'accueil dans le casque (affiché à l'entrée en VR). */
+  aideCasque: boolean
   /** Fenêtre ouverte par-dessus l'atelier. */
   fenetre: null | 'plans' | 'partage'
   lienPartage: string | null
@@ -42,6 +44,9 @@ type EtatInterface = {
   setGlisse: (glisse: boolean, raccord?: Raccord | null) => void
   setRaccord: (raccord: Raccord | null) => void
   basculerAide: () => void
+  basculerAideCasque: () => void
+  /** Ouvre ou ferme le panneau d'accueil du casque (idempotent : sûr même si l'appui arrive deux fois). */
+  majAideCasque: (visible: boolean) => void
   ouvrirFenetre: (fenetre: 'plans') => void
   ouvrirPartage: (lien: string) => void
   fermerFenetre: () => void
@@ -58,6 +63,7 @@ export const useInterface = create<EtatInterface>()((set, get) => ({
   glisse: false,
   raccordEnCours: null,
   aideOuverte: false,
+  aideCasque: true,
   fenetre: null,
   lienPartage: null,
   message: null,
@@ -90,6 +96,8 @@ export const useInterface = create<EtatInterface>()((set, get) => ({
   setGlisse: (glisse, raccord = null) => set({ glisse, raccordEnCours: raccord }),
   setRaccord: (raccord) => set({ raccordEnCours: raccord }),
   basculerAide: () => set({ aideOuverte: !get().aideOuverte }),
+  basculerAideCasque: () => set({ aideCasque: !get().aideCasque }),
+  majAideCasque: (aideCasque) => set({ aideCasque }),
   ouvrirFenetre: (fenetre) => set({ fenetre }),
   ouvrirPartage: (lien) => set({ fenetre: 'partage', lienPartage: lien }),
   fermerFenetre: () => set({ fenetre: null }),
@@ -100,3 +108,7 @@ export const useInterface = create<EtatInterface>()((set, get) => ({
   },
   majSimulation: (partiel) => set({ simulation: { ...get().simulation, ...partiel } }),
 }))
+
+// Accès pour les tests de bout en bout (développement seulement).
+if (import.meta.env.DEV && typeof window !== 'undefined')
+  (window as unknown as { __ui?: unknown }).__ui = useInterface

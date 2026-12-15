@@ -27,6 +27,12 @@ export function Aide() {
         aria-label="Aide"
         onClick={(e) => e.stopPropagation()}
       >
+        <h2>L’essentiel</h2>
+        <p className="explication">
+          Cliquez sur un convoyeur : les boutons <strong>Tourner</strong>,{' '}
+          <strong>Dupliquer</strong> et <strong>Supprimer</strong> apparaissent au-dessus.
+          Glissez-le pour le déplacer : il s’emboîte tout seul.
+        </p>
         <h2>Raccourcis</h2>
         <table>
           <tbody>
@@ -60,11 +66,15 @@ export function Aide() {
             </tr>
             <tr>
               <th>Gâchette sur un convoyeur</th>
-              <td>Sélectionner et glisser</td>
+              <td>Choisir ; garder enfoncée pour déplacer</td>
+            </tr>
+            <tr>
+              <th>Boutons au-dessus</th>
+              <td>Tourner, dupliquer, supprimer</td>
             </tr>
             <tr>
               <th>Menu (main gauche)</th>
-              <td>Ajouter, pivoter, supprimer, simulation</td>
+              <td>Ajouter, simulation, annuler, aide</td>
             </tr>
           </tbody>
         </table>

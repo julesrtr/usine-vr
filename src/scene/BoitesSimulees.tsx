@@ -81,6 +81,7 @@ export function BoitesSimulees() {
       ref={ref}
       args={[geometrie, materiau, BOITES_MAX]}
       frustumCulled={false}
+      raycast={() => null}
       castShadow={false}
       receiveShadow
     />

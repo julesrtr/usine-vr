@@ -32,6 +32,10 @@ function planDeDepart(): Convoyeur[] {
 
 export const magasinPlan = creerMagasinPlan(planDeDepart())
 
+// Accès pour les tests de bout en bout (développement seulement).
+if (import.meta.env.DEV && typeof window !== 'undefined')
+  (window as unknown as { __plan?: unknown }).__plan = magasinPlan.getState
+
 type EtatPlans = { courant: string | null; nom: string; liste: ResumePlan[] }
 
 /** Vue de la bibliothèque pour l'interface (nom du plan ouvert, liste des plans). */

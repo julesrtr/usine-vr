@@ -80,6 +80,14 @@ encore), Vitest 5, Playwright 1.66. Les `overrides` npm forcent une seule copie 
   clé `usine-vr:plan` est migrée. Lien de partage = `#plan=` + deflate/base64url.
 - e2e : le rendu logiciel est lent avec deux pages 3D ouvertes ; prévoir des délais
   généreux (`toHaveValue(..., { timeout: 20_000 })`).
+- **XR : la caméra de la scène doit être dans `XROrigin` pendant la session** (sinon vue,
+  manettes et rayons restent au centre). Tout ce qui suit le joueur (menu, repère du rayon,
+  accueil casque) se rend **dans** l'origine (`Deplacement.tsx`). Décision 0010.
+- XR : pas de `teleportPointer` ni `grabPointer` (ils masquaient le rayon) ; téléportation
+  maison au joystick droit. Objets décoratifs : `raycast={() => null}`.
+- XR : un clic pmndrs = appui et relâchement rapides (< ~300 ms) ; les tests le respectent.
+- e2e : `?sans-devui` désactive l'interface de l'émulateur (sinon elle réimpose la pose des
+  manettes) ; `e2e/etat-initial.json` marque l'accueil comme vu.
 - `offerSession: 'immersive-vr'` est voulu : `true` proposerait le passthrough (AR) sur Quest.
 
 ## Incohérences du rapport repérées (à clarifier avec l'équipe)
@@ -97,6 +105,8 @@ encore), Vitest 5, Playwright 1.66. Les `overrides` npm forcent une seule copie 
       simulation de flux, menu dans le casque, fichiers de plan
 - [x] Jalon 3 — plans par équipe (bibliothèque locale) et lien de partage ordinateur → casque
       (décision 0009), guide de l'étudiant (`docs/guide-etudiant.md`)
+- [x] Jalon 4 — casque réparé (origine du joueur, rayon, téléportation) et interface simple
+      (boutons sur le convoyeur, accueil, menu de main réduit), décision 0010
 - [ ] Prochaines priorités proposées : version stable par session, paramètres du prof
       (éditeur + import/export Excel), remise (fichier complet), guide du prof ;
       plus tard : code d'équipe avec serveur (décision 0009, option 1)

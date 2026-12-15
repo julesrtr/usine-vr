@@ -24,7 +24,7 @@ export default tseslint.config(
   },
   {
     // Dans les tests, `x!` sur un résultat attendu est plus lisible qu'une garde.
-    files: ['tests/**/*.ts'],
+    files: ['tests/**/*.ts', 'e2e/**/*.ts'],
     rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
   },
 )

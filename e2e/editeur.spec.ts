@@ -94,7 +94,7 @@ test('poser un convoyeur depuis le catalogue', async ({ page }) => {
   await page.waitForTimeout(400)
   await page.mouse.click(p.x, p.y)
   await expect(page.getByLabel('Nom du convoyeur')).toHaveValue('Convoyeur à bande 1')
-  await page.getByRole('button', { name: /Supprimer/ }).click()
+  await page.getByRole('toolbar').getByRole('button', { name: 'Supprimer' }).click()
   await expect(page.getByRole('heading', { name: 'Votre plan' })).toBeVisible()
   expect(erreurs).toEqual([])
 })
