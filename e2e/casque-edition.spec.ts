@@ -98,7 +98,13 @@ async function viser(
   await page.waitForTimeout(250)
 }
 
-/** Appui ou relâchement de la gâchette (un clic = appui puis relâchement rapide). */
+/** Attend que quelques images soient réellement dessinées (le rendu de test est lent). */
+async function images(page: Page, n = 3) {
+  for (let i = 0; i < n; i++)
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => r(null))))
+}
+
+/** Appui ou relâchement de la gâchette, maintenu le temps de plusieurs images. */
 async function gachette(page: Page, appui: boolean) {
   await page.evaluate(
     (v) => {
@@ -108,7 +114,7 @@ async function gachette(page: Page, appui: boolean) {
     },
     appui ? 1 : 0,
   )
-  await page.waitForTimeout(appui ? 150 : 500)
+  await images(page, 3)
 }
 
 async function entrerEnVR(page: Page) {
