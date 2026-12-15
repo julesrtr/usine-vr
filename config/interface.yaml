@@ -31,3 +31,8 @@ parametres:
     unite: unites
     source: Cahier des charges du projet (avance accélérée ×1, ×10, ×60)
     statut: a_valider
+  dureeMesureDebit:
+    valeur: 5
+    unite: min
+    source: Réglage d'interface (temps simulé avant d'afficher un débit fiable, sinon la première boîte fausse la moyenne)
+    statut: a_valider

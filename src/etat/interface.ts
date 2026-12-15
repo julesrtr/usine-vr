@@ -21,6 +21,9 @@ type EtatInterface = {
   /** Raccord trouvé pendant le geste en cours (affiché en vert). */
   raccordEnCours: Raccord | null
   aideOuverte: boolean
+  /** Fenêtre ouverte par-dessus l'atelier. */
+  fenetre: null | 'plans' | 'partage'
+  lienPartage: string | null
   message: { texte: string; type: 'info' | 'erreur' } | null
 
   simulation: {
@@ -39,6 +42,9 @@ type EtatInterface = {
   setGlisse: (glisse: boolean, raccord?: Raccord | null) => void
   setRaccord: (raccord: Raccord | null) => void
   basculerAide: () => void
+  ouvrirFenetre: (fenetre: 'plans') => void
+  ouvrirPartage: (lien: string) => void
+  fermerFenetre: () => void
   afficherMessage: (texte: string, type?: 'info' | 'erreur') => void
   majSimulation: (partiel: Partial<EtatInterface['simulation']>) => void
 }
@@ -52,6 +58,8 @@ export const useInterface = create<EtatInterface>()((set, get) => ({
   glisse: false,
   raccordEnCours: null,
   aideOuverte: false,
+  fenetre: null,
+  lienPartage: null,
   message: null,
   simulation: {
     enMarche: true,
@@ -82,6 +90,9 @@ export const useInterface = create<EtatInterface>()((set, get) => ({
   setGlisse: (glisse, raccord = null) => set({ glisse, raccordEnCours: raccord }),
   setRaccord: (raccord) => set({ raccordEnCours: raccord }),
   basculerAide: () => set({ aideOuverte: !get().aideOuverte }),
+  ouvrirFenetre: (fenetre) => set({ fenetre }),
+  ouvrirPartage: (lien) => set({ fenetre: 'partage', lienPartage: lien }),
+  fermerFenetre: () => set({ fenetre: null }),
   afficherMessage: (texte, type = 'info') => {
     clearTimeout(minuterieMessage)
     set({ message: { texte, type } })

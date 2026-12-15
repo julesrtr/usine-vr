@@ -110,6 +110,14 @@ export const IconeInfo = (p: SVGProps<SVGSVGElement>) => (
     <path d="M12 11v6M12 7.5v.5" />
   </svg>
 )
+export const IconePartager = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}>
+    <circle cx="18" cy="5" r="2.5" />
+    <circle cx="6" cy="12" r="2.5" />
+    <circle cx="18" cy="19" r="2.5" />
+    <path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4" />
+  </svg>
+)
 export const IconeAide = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}>
     <circle cx="12" cy="12" r="9" />

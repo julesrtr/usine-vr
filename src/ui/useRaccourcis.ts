@@ -34,8 +34,9 @@ export function useRaccourcis() {
     const surTouche = (e: KeyboardEvent) => {
       const cible = e.target as HTMLElement | null
       if (cible && ['INPUT', 'TEXTAREA', 'SELECT'].includes(cible.tagName)) return
-      const ctrl = e.ctrlKey || e.metaKey
       const ui = useInterface.getState()
+      if (ui.fenetre) return
+      const ctrl = e.ctrlKey || e.metaKey
       const plan = magasinPlan.getState()
       const k = e.key.toLowerCase()
 

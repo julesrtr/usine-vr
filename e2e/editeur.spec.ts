@@ -44,7 +44,10 @@ async function ouvrir(page: Page) {
 
 /** Milieu du convoyeur n° i du plan, lu dans la sauvegarde automatique. */
 async function milieuConvoyeur(page: Page, nom: string) {
-  const plan = await page.evaluate(() => JSON.parse(localStorage.getItem('usine-vr:plan') ?? '{}'))
+  const plan = await page.evaluate(() => {
+    const b = JSON.parse(localStorage.getItem('usine-vr:plans') ?? '{}')
+    return b.plans[b.courant]
+  })
   const c = (plan.convoyeurs as Array<Record<string, number | string>>).find((x) => x.nom === nom)
   if (!c) throw new Error(`Convoyeur introuvable : ${nom}`)
   const L = c.longueur as number
@@ -60,11 +63,6 @@ test('sélectionner un convoyeur affiche ses paramètres et permet de les régle
   page,
 }) => {
   const erreurs = await ouvrir(page)
-  // On attend la première sauvegarde automatique (après une modification) : on la force.
-  await page.keyboard.press('Escape')
-  await page.evaluate(() => localStorage.removeItem('usine-vr:plan'))
-  await page.getByRole('button', { name: 'Exemple' }).click()
-  await page.waitForTimeout(500)
 
   const m = await milieuConvoyeur(page, 'Ligne d’assemblage')
   const p = await versEcran(page, m.x, m.y, m.z)

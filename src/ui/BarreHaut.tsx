@@ -1,7 +1,7 @@
-import { useRef } from 'react'
-import { chargerExemple, enregistrerFichier, nouveauPlan, ouvrirFichier } from '../etat/actions'
+import { useState } from 'react'
+import { partagerPlan, renommerPlan } from '../etat/actions'
 import { useInterface } from '../etat/interface'
-import { magasinPlan } from '../etat/magasins'
+import { magasinPlan, usePlans } from '../etat/magasins'
 import { usePlan } from '../etat/plan'
 import { magasinXR } from '../xr/magasinXR'
 import { useVrDisponible } from '../xr/useVrDisponible'
@@ -10,22 +10,47 @@ import {
   IconeAnnuler,
   IconeCasque,
   IconeCube,
-  IconeEnregistrer,
   IconeGrille,
-  IconeNouveau,
   IconeOuvrir,
+  IconePartager,
   IconePlan,
   IconeRetablir,
 } from './Icones'
+
+/**
+ * Nom du plan ouvert, modifiable sur place (validé en quittant le champ ou avec Entrée).
+ * Remonté avec `key={nom}` quand un autre plan s'ouvre, pour repartir du bon nom.
+ */
+function NomDuPlan({ nom }: { nom: string }) {
+  const [brouillon, setBrouillon] = useState(nom)
+  return (
+    <input
+      className="nom-plan"
+      value={brouillon}
+      onChange={(e) => setBrouillon(e.target.value)}
+      onBlur={() => renommerPlan(brouillon)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') (e.target as HTMLInputElement).blur()
+        if (e.key === 'Escape') {
+          setBrouillon(nom)
+          ;(e.target as HTMLInputElement).blur()
+        }
+      }}
+      aria-label="Nom du plan"
+      title="Nom du plan (cliquez pour le modifier)"
+      size={Math.max(8, Math.min(28, brouillon.length + 1))}
+    />
+  )
+}
 
 export function BarreHaut() {
   const peutAnnuler = usePlan(magasinPlan, (s) => s.passe.length > 0)
   const peutRetablir = usePlan(magasinPlan, (s) => s.futur.length > 0)
   const vue = useInterface((s) => s.vue)
   const grille = useInterface((s) => s.grille)
-  const { choisirVue, basculerGrille, basculerAide } = useInterface.getState()
+  const { choisirVue, basculerGrille, basculerAide, ouvrirFenetre } = useInterface.getState()
   const vr = useVrDisponible()
-  const fichier = useRef<HTMLInputElement>(null)
+  const nomPlan = usePlans((s) => s.nom)
 
   return (
     <header className="barre-haut panneau">
@@ -43,6 +68,24 @@ export function BarreHaut() {
           <h1>Usine VR</h1>
           <p>Concevez vos lignes de convoyage à l’échelle réelle</p>
         </div>
+      </div>
+
+      <div className="plan-ouvert">
+        <NomDuPlan key={nomPlan} nom={nomPlan} />
+        <button
+          className="texte"
+          onClick={() => ouvrirFenetre('plans')}
+          title="Ouvrir, créer, importer ou enregistrer un plan"
+        >
+          <IconeOuvrir /> Mes plans
+        </button>
+        <button
+          className="texte accent"
+          onClick={() => void partagerPlan()}
+          title="Obtenir un lien pour ouvrir ce plan sur un autre appareil (casque)"
+        >
+          <IconePartager /> Partager
+        </button>
       </div>
 
       <nav className="groupe-outils" aria-label="Édition">
@@ -90,46 +133,6 @@ export function BarreHaut() {
         >
           <IconeGrille />
         </button>
-        <span className="separateur" />
-        <button
-          className="icone"
-          onClick={nouveauPlan}
-          title="Nouveau plan vide"
-          aria-label="Nouveau plan"
-        >
-          <IconeNouveau />
-        </button>
-        <button
-          className="icone"
-          onClick={() => fichier.current?.click()}
-          title="Ouvrir un plan"
-          aria-label="Ouvrir un plan"
-        >
-          <IconeOuvrir />
-        </button>
-        <button
-          className="icone"
-          onClick={enregistrerFichier}
-          title="Enregistrer le plan (fichier)"
-          aria-label="Enregistrer le plan"
-        >
-          <IconeEnregistrer />
-        </button>
-        <button className="texte" onClick={chargerExemple} title="Recharger la ligne d’exemple">
-          Exemple
-        </button>
-        <input
-          ref={fichier}
-          type="file"
-          accept=".json,application/json"
-          hidden
-          onChange={(e) => {
-            const f = e.target.files?.[0]
-            if (f) void ouvrirFichier(f)
-            e.target.value = ''
-          }}
-        />
-        <span className="separateur" />
         <button
           className="icone"
           onClick={basculerAide}

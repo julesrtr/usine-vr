@@ -9,7 +9,11 @@ const argsWebGL = [
 
 export default defineConfig({
   testDir: 'e2e',
-  timeout: 60_000,
+  // Rendu 3D logiciel (sans carte graphique) : lent, surtout sur GitHub. Un test à la
+  // fois et des délais larges évitent les échecs dus à la lenteur, pas à l'application.
+  timeout: process.env.CI ? 150_000 : 60_000,
+  expect: { timeout: process.env.CI ? 20_000 : 5_000 },
+  workers: 1,
   fullyParallel: false,
   reporter: [['list']],
   use: {
