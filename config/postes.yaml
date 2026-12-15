@@ -1,0 +1,118 @@
+# Hauteurs et dimensions des postes (90 % de la population : femme 5e centile à homme 95e centile).
+description: Dimensions des postes de travail
+parametres:
+  inspectionHauteurTravail:
+    valeur: 116.93
+    unite: cm
+    source: Rapport final IND1901, section 4.1.1
+    statut: rapport
+  inspectionPlateformeMax:
+    valeur: 19.05
+    unite: cm
+    source: Rapport final IND1901, section 4.1.1
+    statut: rapport
+  desassemblageTableMin:
+    valeur: 37.91
+    unite: cm
+    source: Rapport final IND1901, section 4.1.2
+    statut: rapport
+  desassemblageTableMax:
+    valeur: 66.96
+    unite: cm
+    source: Rapport final IND1901, section 4.1.2
+    statut: rapport
+  pliageTableMin:
+    valeur: 72.72
+    unite: cm
+    source: Rapport final IND1901, section 4.1.3 (chaussures incluses)
+    statut: rapport
+  pliageTableMax:
+    valeur: 80.1
+    unite: cm
+    source: Rapport final IND1901, section 4.1.3 (chaussures incluses)
+    statut: rapport
+  pliageTableLargeur:
+    valeur: 55
+    unite: cm
+    source: Rapport final IND1901, section 4.1.3 (environ 55 cm)
+    statut: rapport
+  pliageTableLongueur:
+    valeur: 115
+    unite: cm
+    source: Rapport final IND1901, section 4.1.3 (environ 115 cm)
+    statut: rapport
+  porteeMaxFemme5:
+    valeur: 56.9
+    unite: cm
+    source: Rapport final IND1901, section 4.1.3
+    statut: rapport
+  constructionTableMin:
+    valeur: 87
+    unite: cm
+    source: Rapport final IND1901, section 4.1.4
+    statut: rapport
+  constructionTableMax:
+    valeur: 117
+    unite: cm
+    source: Rapport final IND1901, section 4.1.4
+    statut: rapport
+  convoyeurAssemblageHauteurA:
+    valeur: 95.96
+    unite: cm
+    source: Rapport final IND1901, section 4.1.5
+    statut: rapport
+  convoyeurAssemblageHauteurB:
+    valeur: 94.1
+    unite: cm
+    source: Rapport final IND1901, section 4.1.5
+    statut: rapport
+  plateformeAssemblageMax:
+    valeur: 29.05
+    unite: cm
+    source: Rapport final IND1901, section 4.1.5
+    statut: rapport
+  positionneurLargeur:
+    valeur: 109
+    unite: cm
+    source: Rapport final IND1901, section 4.1.5
+    statut: rapport
+  largeurParPosteAjout:
+    valeur: 229
+    unite: cm
+    source: Rapport final IND1901, section 4.1.5
+    statut: rapport
+  nombrePostesAjoutA:
+    valeur: 5
+    unite: unites
+    source: Rapport final IND1901 (5 articles par boîte du lot A, un employé par article)
+    statut: rapport
+  nombrePostesAjoutB:
+    valeur: 6
+    unite: unites
+    source: Rapport final IND1901 (6 articles par boîte du lot B, un employé par article)
+    statut: rapport
+  fermetureTableMinA:
+    valeur: 66.91
+    unite: cm
+    source: Rapport final IND1901, section 4.1.6
+    statut: rapport
+  fermetureTableMaxA:
+    valeur: 95.96
+    unite: cm
+    source: Rapport final IND1901, section 4.1.6
+    statut: rapport
+  fermetureTableMinB:
+    valeur: 65.05
+    unite: cm
+    source: Rapport final IND1901, section 4.1.6
+    statut: rapport
+  fermetureTableMaxB:
+    valeur: 94.1
+    unite: cm
+    source: Rapport final IND1901, section 4.1.6
+    statut: rapport
+  chaussures:
+    valeur: 2
+    unite: cm
+    source: Rapport final IND1901, section 4.1
+    statut: rapport

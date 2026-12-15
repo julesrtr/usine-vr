@@ -1,0 +1,67 @@
+# Boîtes des lots A et B, et palette standard.
+description: Dimensions et masses des produits finis
+parametres:
+  boiteALongueur:
+    valeur: 46.75
+    unite: cm
+    source: Rapport final IND1901, section 2.3.1
+    statut: rapport
+  boiteALargeur:
+    valeur: 30.5
+    unite: cm
+    source: Rapport final IND1901, section 2.3.1
+    statut: rapport
+  boiteAHauteur:
+    valeur: 23
+    unite: cm
+    source: Rapport final IND1901, section 2.3.1
+    statut: rapport
+    note: >-
+      La section 4.1.5 du rapport donne 21,0 cm pour le lot A et 22,86 cm pour le lot B,
+      ce qui contredit la section 2.3. À clarifier avec l'équipe.
+  boiteAMasse:
+    valeur: 2.561
+    unite: kg
+    source: Rapport final IND1901, section 2.3.1
+    statut: rapport
+  boiteANombreArticles:
+    valeur: 5
+    unite: unites
+    source: Rapport final IND1901, section 2.3.1
+    statut: rapport
+  boiteBLongueur:
+    valeur: 56.5
+    unite: cm
+    source: Rapport final IND1901, section 2.3.2
+    statut: rapport
+  boiteBLargeur:
+    valeur: 41
+    unite: cm
+    source: Rapport final IND1901, section 2.3.2
+    statut: rapport
+  boiteBHauteur:
+    valeur: 21
+    unite: cm
+    source: Rapport final IND1901, section 2.3.2
+    statut: rapport
+    note: Voir la note de boiteAHauteur (contradiction avec la section 4.1.5).
+  boiteBMasse:
+    valeur: 5.338
+    unite: kg
+    source: Rapport final IND1901, section 2.3.2
+    statut: rapport
+  boiteBNombreArticles:
+    valeur: 6
+    unite: unites
+    source: Rapport final IND1901, section 2.3.2
+    statut: rapport
+  paletteLongueur:
+    valeur: 48
+    unite: po
+    source: Cahier des charges du projet Usine VR (palette 48 × 40 po)
+    statut: a_valider
+  paletteLargeur:
+    valeur: 40
+    unite: po
+    source: Cahier des charges du projet Usine VR (palette 48 × 40 po)
+    statut: a_valider
