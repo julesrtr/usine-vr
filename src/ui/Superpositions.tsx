@@ -38,6 +38,11 @@ export function Aide() {
             ))}
           </tbody>
         </table>
+        <h2>Passer de l’ordinateur au casque</h2>
+        <p className="explication">
+          « Partager » → copiez le lien → envoyez-le-vous (Moodle, Teams, courriel) → ouvrez-le dans
+          le Navigateur du casque. Le plan s’ajoute à « Mes plans ».
+        </p>
         <h2>Dans le casque</h2>
         <table>
           <tbody>

@@ -3,36 +3,58 @@ import type { Convoyeur } from '../domaine/convoyeur'
 import type { ReglagesAimantation } from '../domaine/placement'
 import { etatInitial, indicateurs, type EtatFlux, type ParametresFlux } from '../simulation/flux'
 import { create } from 'zustand'
-import { creerMagasinPlan, exporterPlan, importerPlan, planExemple } from './plan'
+import { Bibliotheque, type ResumePlan, type Stockage } from './bibliotheque'
+import { creerMagasinPlan, planExemple } from './plan'
 import type { Lot } from './interface'
 
-const CLE_SAUVEGARDE = 'usine-vr:plan'
-
-/** Plan enregistré dans ce navigateur, s'il existe et s'il est valide. */
-function chargerSauvegarde(): Convoyeur[] | null {
+function stockageNavigateur(): Stockage | null {
   try {
-    const texte = localStorage.getItem(CLE_SAUVEGARDE)
-    return texte ? importerPlan(texte) : null
+    return typeof window !== 'undefined' ? window.localStorage : null
   } catch {
-    return null
+    return null // navigation privée stricte : l'éditeur marche, sans sauvegarde
   }
 }
 
-/** Plan unique de l'application. ?exemple force le plan d'exemple (tests, démo). */
-const forcerExemple =
-  typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('exemple')
-export const magasinPlan = creerMagasinPlan(
-  (!forcerExemple && chargerSauvegarde()) || planExemple(),
-)
+/** Plans enregistrés dans ce navigateur (un par équipe, par exemple). */
+export const bibliotheque = new Bibliotheque(stockageNavigateur())
 
-// Sauvegarde automatique dans le navigateur (silencieuse si indisponible).
+/** Plan ouvert au démarrage : le plan courant, sinon la ligne d'exemple. ?exemple force l'exemple. */
+function planDeDepart(): Convoyeur[] {
+  const forcerExemple =
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('exemple')
+  const id = bibliotheque.courant
+  const courant = id ? bibliotheque.lirePlan(id) : null
+  if (courant && !forcerExemple) return courant.convoyeurs
+  const exemple = planExemple()
+  bibliotheque.creer('Ligne d’exemple', exemple)
+  return exemple
+}
+
+export const magasinPlan = creerMagasinPlan(planDeDepart())
+
+type EtatPlans = { courant: string | null; nom: string; liste: ResumePlan[] }
+
+/** Vue de la bibliothèque pour l'interface (nom du plan ouvert, liste des plans). */
+export const usePlans = create<EtatPlans>()(() => lirePlans())
+
+function lirePlans(): EtatPlans {
+  const courant = bibliotheque.courant
+  return {
+    courant,
+    nom: (courant && bibliotheque.lirePlan(courant)?.nom) || 'Plan sans nom',
+    liste: bibliotheque.lister(),
+  }
+}
+
+export const rafraichirPlans = () => usePlans.setState(lirePlans())
+
+// Sauvegarde automatique du plan ouvert dans la bibliothèque.
 magasinPlan.subscribe((etat, precedent) => {
   if (etat.convoyeurs === precedent.convoyeurs) return
-  try {
-    localStorage.setItem(CLE_SAUVEGARDE, exporterPlan(etat.convoyeurs))
-  } catch {
-    /* navigation privée ou quota : on ignore */
-  }
+  const id = bibliotheque.courant
+  if (id) bibliotheque.enregistrer(id, etat.convoyeurs)
+  else bibliotheque.creer('Mon plan', etat.convoyeurs)
+  rafraichirPlans()
 })
 
 export function reglagesAimantation(): ReglagesAimantation {

@@ -35,6 +35,8 @@ export type EtatPlan = {
   annuler: () => void
   retablir: () => void
   remplacer: (convoyeurs: Convoyeur[]) => void
+  /** Ouvre un autre plan : l'historique d'annulation repart de zéro. */
+  charger: (convoyeurs: Convoyeur[]) => void
 }
 
 function nomLibre(convoyeurs: readonly Convoyeur[], base: string): string {
@@ -219,6 +221,9 @@ export function creerMagasinPlan(initial: Convoyeur[] = []) {
         memoriser()
         set({ convoyeurs, selection: null })
       },
+
+      charger: (convoyeurs) =>
+        set({ convoyeurs, selection: null, passe: [], futur: [], derniereCle: null }),
     }
   })
 }

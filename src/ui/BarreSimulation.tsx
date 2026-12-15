@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { config } from '../config'
+import { config, enSecondes } from '../config'
 import { basculerSimulation } from '../etat/actions'
 import { useInterface } from '../etat/interface'
 import {
@@ -30,6 +30,8 @@ export function BarreSimulation() {
     }, arrivee)
   }, [convoyeurs, sim.lot, sim.intervalle])
   const plageIntervalle = config.simulation.plage('intervalleArrivee')
+  const mesureMin = enSecondes(config.interface.p('dureeMesureDebit'))
+  const debitFiable = ind.temps >= mesureMin
 
   return (
     <footer className="barre-simulation panneau" aria-label="Simulation">
@@ -98,8 +100,9 @@ export function BarreSimulation() {
       <dl className="indicateurs">
         <div>
           <dt>Débit en sortie</dt>
-          <dd>
-            {entier(ind.debitParHeure)} <small>boîtes/h</small>
+          <dd title={debitFiable ? undefined : `Mesure après ${mesureMin / 60} min simulées`}>
+            {debitFiable ? entier(ind.debitParHeure) : '—'}{' '}
+            <small>{debitFiable ? 'boîtes/h' : 'mesure en cours'}</small>
           </dd>
         </div>
         <div>

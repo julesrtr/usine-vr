@@ -10,6 +10,8 @@ import { BarreSimulation } from './ui/BarreSimulation'
 import { Catalogue } from './ui/Catalogue'
 import { Proprietes } from './ui/Proprietes'
 import { Aide, Message } from './ui/Superpositions'
+import { Fenetres } from './ui/Fenetres'
+import { useLienDePartage } from './ui/useLienDePartage'
 import { useRaccourcis } from './ui/useRaccourcis'
 
 /** Mode développeur : ajouter `?dev` à l'adresse (compteur d'images par seconde, etc.). */
@@ -17,6 +19,7 @@ const MODE_DEV = new URLSearchParams(window.location.search).has('dev')
 
 export function App() {
   useRaccourcis()
+  useLienDePartage()
   return (
     <div className="application">
       <Canvas
@@ -41,6 +44,7 @@ export function App() {
       <BarreSimulation />
       <Message />
       <Aide />
+      <Fenetres />
       {MODE_DEV && <Stats />}
     </div>
   )
