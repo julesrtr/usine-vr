@@ -17,7 +17,7 @@ async function positionTete(page: Page): Promise<{ x: number; z: number }> {
     ).__etatR3F()
     etat.camera.updateMatrixWorld()
     const e = etat.camera.matrixWorld.elements
-    return { x: e[12]!, z: e[14]! }
+    return { x: e[12] ?? Number.NaN, z: e[14] ?? Number.NaN }
   })
 }
 
