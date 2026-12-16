@@ -27,3 +27,14 @@ parametres:
     unite: m
     source: Rapport final IND1901, section 3.2.2
     statut: rapport
+  # --- Décor du bâtiment (aspect seulement : aucun effet sur le placement ni la simulation) ---
+  hauteurSoubassement:
+    valeur: 1.2
+    unite: m
+    source: Choix visuel (bande basse des murs, couleur foncée), sans effet sur le plan
+    statut: provisoire
+  espacementJointsDalle:
+    valeur: 6
+    unite: m
+    source: Pratique courante pour une dalle de béton industrielle (joints sciés tous les 24 à 36 fois l'épaisseur, soit environ 4,5 à 6 m pour une dalle de 150 à 200 mm) ; aspect seulement
+    statut: provisoire

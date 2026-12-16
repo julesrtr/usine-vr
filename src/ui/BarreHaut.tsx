@@ -56,12 +56,12 @@ export function BarreHaut() {
     <header className="barre-haut panneau">
       <div className="marque">
         <span className="logo" aria-hidden>
-          <svg viewBox="0 0 32 32" width="30" height="30">
-            <rect x="2" y="17" width="28" height="7" rx="2" fill="#f2b705" />
-            <rect x="7" y="9" width="9" height="8" rx="1.5" fill="#c58f4e" />
-            <rect x="18" y="11" width="7" height="6" rx="1.5" fill="#d7a466" />
-            <circle cx="8" cy="27" r="2" fill="#14202e" />
-            <circle cx="24" cy="27" r="2" fill="#14202e" />
+          <svg viewBox="0 0 32 32" width="26" height="26">
+            <rect x="9" y="6" width="14" height="11" rx="1.5" fill="#f2b705" />
+            <rect x="3" y="18.5" width="26" height="2.5" rx="1.25" fill="#e8ecf0" />
+            {[6.5, 12.8, 19.2, 25.5].map((cx) => (
+              <circle key={cx} cx={cx} cy="25" r="2.3" fill="#8d98a4" />
+            ))}
           </svg>
         </span>
         <div>

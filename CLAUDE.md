@@ -69,6 +69,8 @@ encore), Vitest 5, Playwright 1.66. Les `overrides` npm forcent une seule copie 
   pas (décision 0007).
 - Casque de l'étudiant : **Meta Quest 3S** (même puce que le Quest 3, écran moins net).
   L'étudiant est sur Mac : pas de Quest Link, on teste toujours dans le navigateur du casque.
+- Décor (murs, plafond) : faces visibles seulement de l'intérieur, pour que la caméra de bureau
+  au-dessus du toit voie l'atelier en coupe. Plafond en `meshBasicMaterial` (sinon noir).
 - Texte 3D (troika) : police Inter locale (`public/polices`, copiée par `npm run ressources`).
   Un caractère absent de la police (ex. ⟲, ⟷) déclenche un téléchargement depuis un CDN :
   n'utiliser que du latin dans les textes 3D.
@@ -107,6 +109,9 @@ encore), Vitest 5, Playwright 1.66. Les `overrides` npm forcent une seule copie 
       (décision 0009), guide de l'étudiant (`docs/guide-etudiant.md`)
 - [x] Jalon 4 — casque réparé (origine du joueur, rayon, téléportation) et interface simple
       (boutons sur le convoyeur, accueil, menu de main réduit), décision 0010
+- [x] Jalon 5 — apparence professionnelle : titres en Barlow Semi Condensed (local, @fontsource),
+      panneaux plus nets, barre de simulation sur deux étages, murs et plafond du bâtiment,
+      joints de dalle (valeurs de décor dans `config/batiment.yaml`, statut provisoire)
 - [ ] Prochaines priorités proposées : version stable par session, paramètres du prof
       (éditeur + import/export Excel), remise (fichier complet), guide du prof ;
       plus tard : code d'équipe avec serveur (décision 0009, option 1)
