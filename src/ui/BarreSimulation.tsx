@@ -35,66 +35,76 @@ export function BarreSimulation() {
 
   return (
     <footer className="barre-simulation panneau" aria-label="Simulation">
-      <div className="commandes">
-        <button
-          className="lecture"
-          onClick={basculerSimulation}
-          title="Lancer / arrêter (Espace)"
-          aria-label={sim.enMarche ? 'Arrêter la simulation' : 'Lancer la simulation'}
-        >
-          {sim.enMarche ? <IconePause /> : <IconeLecture />}
-        </button>
-        <button
-          className="icone"
-          onClick={reinitialiserSimulation}
-          title="Recommencer à zéro"
-          aria-label="Recommencer la simulation"
-        >
-          <IconeRecommencer />
-        </button>
-        <div className="segment" role="group" aria-label="Accélération">
-          {ACCELERATIONS.map((a) => (
-            <button
-              key={a}
-              className={sim.acceleration === a ? 'actif' : ''}
-              onClick={() => majSimulation({ acceleration: a })}
-            >
-              ×{a}
-            </button>
-          ))}
-        </div>
-        <div className="segment" role="group" aria-label="Lot">
-          {(['A', 'B'] as const).map((l) => (
-            <button
-              key={l}
-              className={sim.lot === l ? 'actif' : ''}
-              onClick={() => {
-                majSimulation({ lot: l })
-                reinitialiserSimulation()
+      <div className="sim-ligne">
+        <div className="commandes">
+          <button
+            className="lecture"
+            onClick={basculerSimulation}
+            title="Lancer / arrêter (Espace)"
+            aria-label={sim.enMarche ? 'Arrêter la simulation' : 'Lancer la simulation'}
+          >
+            {sim.enMarche ? <IconePause /> : <IconeLecture />}
+          </button>
+          <button
+            className="icone"
+            onClick={reinitialiserSimulation}
+            title="Recommencer à zéro"
+            aria-label="Recommencer la simulation"
+          >
+            <IconeRecommencer />
+          </button>
+          <div className="segment" role="group" aria-label="Accélération">
+            {ACCELERATIONS.map((a) => (
+              <button
+                key={a}
+                className={sim.acceleration === a ? 'actif' : ''}
+                onClick={() => majSimulation({ acceleration: a })}
+              >
+                ×{a}
+              </button>
+            ))}
+          </div>
+          <div className="segment" role="group" aria-label="Lot">
+            {(['A', 'B'] as const).map((l) => (
+              <button
+                key={l}
+                className={sim.lot === l ? 'actif' : ''}
+                onClick={() => {
+                  majSimulation({ lot: l })
+                  reinitialiserSimulation()
+                }}
+              >
+                Lot {l}
+              </button>
+            ))}
+          </div>
+          <label className="arrivee" title={`Source : ${plageIntervalle.source}`}>
+            Arrivées : une boîte toutes les
+            <input
+              type="number"
+              min={plageIntervalle.min}
+              max={plageIntervalle.max}
+              step={plageIntervalle.pas}
+              value={sim.intervalle}
+              onChange={(e) => {
+                const v = Number(e.target.value)
+                if (Number.isFinite(v))
+                  majSimulation({
+                    intervalle: Math.min(plageIntervalle.max, Math.max(plageIntervalle.min, v)),
+                  })
               }}
-            >
-              Lot {l}
-            </button>
-          ))}
+            />
+            s
+          </label>
         </div>
-        <label className="arrivee" title={`Source : ${plageIntervalle.source}`}>
-          Une boîte toutes les
-          <input
-            type="number"
-            min={plageIntervalle.min}
-            max={plageIntervalle.max}
-            step={plageIntervalle.pas}
-            value={sim.intervalle}
-            onChange={(e) => {
-              const v = Number(e.target.value)
-              if (Number.isFinite(v))
-                majSimulation({
-                  intervalle: Math.min(plageIntervalle.max, Math.max(plageIntervalle.min, v)),
-                })
-            }}
-          />
-          s
-        </label>
+        <p
+          className="goulot"
+          title="Étape qui limite le débit : arrivée des boîtes ou convoyeur le plus lent."
+        >
+          <span>Goulot</span>
+          <strong>{goulot.nom}</strong>
+          <small>{entier(goulot.cap)} boîtes/h au plus</small>
+        </p>
       </div>
 
       <dl className="indicateurs">
@@ -120,12 +130,6 @@ export function BarreSimulation() {
         <div>
           <dt>Temps simulé</dt>
           <dd>{duree(ind.temps)}</dd>
-        </div>
-        <div title="Étape qui limite le débit : arrivée des boîtes ou convoyeur le plus lent.">
-          <dt>Goulot</dt>
-          <dd className="goulot">
-            {goulot.nom} <small>({entier(goulot.cap)} boîtes/h au plus)</small>
-          </dd>
         </div>
       </dl>
     </footer>
